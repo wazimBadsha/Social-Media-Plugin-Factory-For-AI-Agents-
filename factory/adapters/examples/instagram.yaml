@@ -1,0 +1,8 @@
+platform: instagram
+version: 1.0.0
+voice:
+  style: concise and visual-first
+rules:
+  - follow account voice and platform context
+  - verify claims and rights for media
+  - obtain approval before publishing
