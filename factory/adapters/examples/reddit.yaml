@@ -1,0 +1,9 @@
+platform: reddit
+version: 1.0.0
+voice:
+  style: community-first
+  disclose_ownership: true
+rules:
+  - read subreddit rules before contributing
+  - do not request votes
+  - obtain approval before external actions
