@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/editorial-calendar/approval.schema.json",
+  "title": "Editorial Calendar External Action Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contentHash",
+    "accountId",
+    "destination",
+    "action",
+    "approved"
+  ],
+  "properties": {
+    "contentHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "accountId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "destination": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action": {
+      "enum": [
+        "publish",
+        "comment",
+        "reply",
+        "dm",
+        "schedule",
+        "repost"
+      ]
+    },
+    "scheduledAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approved": {
+      "type": "boolean"
+    },
+    "approvedBy": {
+      "type": "string"
+    },
+    "approvedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revokedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "approved": {
+            "const": true
+          }
+        },
+        "required": [
+          "approved"
+        ]
+      },
+      "then": {
+        "required": [
+          "approvedBy",
+          "approvedAt"
+        ]
+      }
+    }
+  ]
+}
