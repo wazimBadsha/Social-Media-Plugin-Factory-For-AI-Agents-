@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "linkedin-account-manager",
+  "version": "1.0.0",
+  "description": "Evidence-led LinkedIn professional-authority drafting, research, credibility review, and human-approved account workflow support.",
+  "author": { "name": "Badhusha K" },
+  "keywords": ["linkedin", "professional-branding", "content-drafting", "credibility", "career"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "LinkedIn Account Manager",
+        "shortDescription": "Evidence-led LinkedIn writing",
+        "longDescription": "A LinkedIn-specific professional-authority assistant for insight posts, document/carousel drafts, comment drafts, profile About and Experience drafting support, credibility reviews, and useful hooks and save triggers. HumanWrite-X is optional. External actions require exact human approval and a verified authorized integration; no LinkedIn API connection is included.",
+        "developerName": "Badhusha K",
+        "category": "Writing",
+        "capabilities": ["File Search"],
+        "defaultPrompt": [
+          "Draft a LinkedIn insight post from my source material, preserving evidence and uncertainty.",
+          "Review this LinkedIn draft for credibility, unsupported claims, and professional tone.",
+          "Create a LinkedIn document carousel outline with one evidence-backed insight per slide."
+        ]
+      }
+    }
+  }
+}

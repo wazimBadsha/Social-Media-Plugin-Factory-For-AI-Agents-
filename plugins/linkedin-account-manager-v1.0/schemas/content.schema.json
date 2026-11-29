@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/linkedin-account-manager/content.schema.json",
+  "title": "LinkedIn Content Draft v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contentId", "platform", "contentType", "lifecycle", "centralInsight", "body", "claims", "sourceIds", "provider", "providerVersion", "warnings"],
+  "properties": {
+    "contentId": {"type": "string", "minLength": 1},
+    "platform": {"const": "linkedin"},
+    "contentType": {"enum": ["insight_post", "document_post", "comment", "reply", "profile_about", "profile_experience"]},
+    "lifecycle": {"enum": ["drafting", "recommending", "previewed", "approved", "scheduling", "scheduled", "publishing", "published", "failed", "unknown", "held", "blocked"]},
+    "centralInsight": {"type": "string", "minLength": 1},
+    "body": {"type": "string"},
+    "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+    "sourceIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "hook": {"type": "string"},
+    "saveTrigger": {"type": "object", "additionalProperties": false, "required": ["value"], "properties": {"value": {"type": "string"}, "placement": {"type": "string"}}},
+    "closing": {"type": "string"},
+    "provider": {"enum": ["humanwrite-x", "local_fallback"]},
+    "providerVersion": {"type": "string"},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "claim": {
+      "type": "object", "additionalProperties": false,
+      "required": ["claimId", "text", "status", "sourceIds", "authorConfirmationRequired"],
+      "properties": {
+        "claimId": {"type": "string"},
+        "text": {"type": "string"},
+        "status": {"enum": ["supported", "partially_supported", "unsupported", "false", "unverified"]},
+        "sourceIds": {"type": "array", "items": {"type": "string"}},
+        "authorConfirmationRequired": {"type": "boolean"},
+        "qualification": {"type": "string"}
+      }
+    }
+  }
+}

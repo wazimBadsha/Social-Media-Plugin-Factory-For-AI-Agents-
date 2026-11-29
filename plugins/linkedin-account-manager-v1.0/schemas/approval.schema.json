@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/linkedin-account-manager/approval.schema.json",
+  "title": "LinkedIn External Action Approval v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contentId", "contentHash", "accountId", "destination", "action", "approvedBy", "approvedAt"],
+  "properties": {
+    "contentId": {"type": "string", "minLength": 1},
+    "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "accountId": {"type": "string", "minLength": 1},
+    "destination": {"type": "string", "minLength": 1},
+    "action": {"enum": ["publish", "comment", "reply", "dm", "schedule"]},
+    "scheduledAt": {"type": "string", "format": "date-time"},
+    "approvedBy": {"type": "string", "minLength": 1},
+    "approvedAt": {"type": "string", "format": "date-time"},
+    "revokedAt": {"type": "string", "format": "date-time"}
+  }
+}
