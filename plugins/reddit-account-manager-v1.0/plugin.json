@@ -1,0 +1,6 @@
+{
+  "name": "reddit-account-manager",
+  "version": "1.0.0",
+  "description": "Approval-gated Reddit account research and content management plugin",
+  "entrypoint": "skills/reddit-account-manager/SKILL.md"
+}
