@@ -1,38 +1,31 @@
-# Content Creation Skill — Dev.to / Hacker News
+# Content Creation Skill — Developer Platforms
 
-## Dev.to article
+## Dev.to articles
 
-Build around one technical idea. Use a structure such as: problem/context, why the obvious approach is insufficient, implementation, code sample, trade-offs, failure mode, operational considerations, and sources. Include only sections that serve the idea. Keep the title accurate and specific. If discussing your own project, disclose the relationship. Avoid clickbait, generic listicle filler, empty personal-brand claims, or unsupported performance numbers.
+- One technical idea per article.
+- Lead with the engineering problem and the specific lesson.
+- Explain the mechanism and assumptions; use real, relevant code.
+- State code execution status honestly.
+- Include a concrete trade-off and at least one failure mode.
+- Disclose own-project/employer affiliation.
+- Avoid clickbait, listicle filler, unsupported superlatives, and generic AI marketing language.
 
-## Dev.to comment
+## Dev.to comments
 
-Answer the actual point in the thread. Lead with the technical contribution, explain assumptions, and include a source or code fragment only when it adds value. Do not turn a comment into an unsolicited article promotion. Recommend `SKIP` when no useful contribution is available.
+Respond to the actual point in the thread. Add a technical distinction, evidence, correction, reproducible detail, or useful question. Avoid link drops and unsolicited traffic funnels.
 
 ## Hacker News Show HN
 
-A Show HN draft must tell readers:
-
-1. What the artifact does.
-2. How it works at a technical level.
-3. What is genuinely new or different.
-4. Who built it and any relevant affiliation.
-5. Where the real code and working demo can be examined.
-6. What trade-off, limitation, or failure mode should be understood.
-
-Do not use claims such as “revolutionary” or “10x faster” without reproducible evidence. A landing-page-only pitch is not a sufficient Show HN submission. Missing code/demo/disclosure/trade-off evidence blocks publication; use explicit placeholders rather than fabricated details.
+State what the working artifact does, how it works, and what is new. Provide source/code and a working demo or reproduction path, disclose the author's relationship, and describe a real limitation or trade-off supported by evidence. A landing-page-only post fails review. Keep unknown project facts as placeholders; do not invent them.
 
 ## Hacker News Ask HN
 
-Ask a real question that cannot be answered by a simple search of introductory documentation. State the system context, constraints, what has already been tried, and what trade-off is under consideration. Do not append a fake question to manufacture comments.
+Ask a genuine technical question, provide system context and constraints, mention relevant attempts, and explain the unresolved choice. Do not append an artificial question or use engagement bait.
 
-## Hacker News comment
+## HN comments
 
-Contribute a precise explanation, counterexample, source, or useful question. Avoid drive-by promotion, repeated replies, argument bait, or unsupported certainty. Respect the title and context of the original submission.
+Contribute a substantive, specific technical point. Avoid generic praise, vote solicitation, karma farming, and irrelevant promotion.
 
-## Technical explanation review
+## Final editorial gate
 
-Check definitions, causal claims, version assumptions, scope, caveats, and whether the explanation distinguishes fact from inference. Identify what should be cited or qualified.
-
-## Code example review
-
-Review syntax, dependencies, runtime/version assumptions, input validation, error handling, security, concurrency, complexity, and failure modes. Mark code as `not executed` unless run evidence is provided. Never invent test results.
+Match title to body, preserve citations and uncertainty, remove unsupported claims, check disclosures, code rights, and technical accuracy, and report unresolved evidence gaps before preview.

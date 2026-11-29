@@ -16,7 +16,7 @@
     "claimIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
     "codeExampleStatus": {"enum": ["not_applicable", "included_not_executed", "executed", "missing"]},
     "evidenceStatus": {"enum": ["clear", "needs_evidence", "blocked"]},
-    "state": {"enum": ["draft", "reviewed", "previewed", "awaiting_approval", "approved", "scheduled", "published", "failed", "unknown"]},
+    "state": {"enum": ["draft", "recommended", "previewed", "awaiting_approval", "approved", "scheduled", "published", "failed", "unknown"]},
     "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
   }
 }

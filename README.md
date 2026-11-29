@@ -11,7 +11,7 @@ Versioned source packages for building safe, platform-specific social media agen
 - `plugins/linkedin-account-manager-v1.0/`: LinkedIn-specific professional-authority content and account workflow package.
 - `plugins/medium-account-manager-v1.0/`: Medium-specific long-form editorial, research, article, comments, and publication-preparation package.
 
-- `plugins/devto-hn-account-manager/`: Independent Dev.to / Hacker News Account Manager v1.0.0 (`devto-hn-account-manager`); Dev.to articles/comments, HN Show HN/Ask HN/comments, technical/code review, and 5/5 offline evaluations.
+- `plugins/devto-hn-account-manager/`: Dev.to / Hacker News Account Manager v1.0.1 (`devto-hn-account-manager`; ChatGPT Plugin ID `plugins_6b0cb088a5a88191805a4686501b7324`); Dev.to articles/comments, HN Show HN/Ask HN/comments, technical/code review; **5/5 offline evaluations PASS**.
 
 ## Architecture boundaries
 
@@ -29,7 +29,7 @@ python plugins/instagram-account-manager-v1.0/evaluations/run_evals.py
 python plugins/linkedin-account-manager-v1.0/evaluations/run_evals.py
 python plugins/cross-platform-repurposing-studio-v1.0/evaluations/run_evals.py
 python plugins/medium-account-manager-v1.0/evaluations/run_evals.py
-python plugins/devto-hn-account-manager/run_evals.py
+python plugins/devto-hn-account-manager/evaluations/run_evals.py
 ```
 
 Offline evaluations do not verify live platform APIs, OAuth scopes, account permissions, current dynamic policies, scheduling, or publication integrations.
