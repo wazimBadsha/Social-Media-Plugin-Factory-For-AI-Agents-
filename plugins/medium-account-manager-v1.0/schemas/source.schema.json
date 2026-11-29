@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Medium Research Source",
+  "type": "object",
+  "required": ["id", "url", "publisher", "retrievedAt", "claims", "limitations"],
+  "properties": {"id": {"type": "string"},"url": {"type": "string", "format": "uri"},"publisher": {"type": "string"},"publishedAt": {"type": "string"},"retrievedAt": {"type": "string", "format": "date-time"},"claims": {"type": "array", "items": {"type": "string"}},"limitations": {"type": "array", "items": {"type": "string"}}},
+  "additionalProperties": false
+}
