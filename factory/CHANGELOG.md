@@ -1,0 +1,1 @@
+Factory source CHANGELOG from the canonical v1.0 archive.
