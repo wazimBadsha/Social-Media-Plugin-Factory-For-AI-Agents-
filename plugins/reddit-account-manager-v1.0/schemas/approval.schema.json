@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "External Action Approval",
+  "type": "object",
+  "required": [
+    "contentHash",
+    "accountId",
+    "destination",
+    "action",
+    "approvedBy",
+    "approvedAt"
+  ],
+  "properties": {
+    "contentHash": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accountId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "destination": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action": {
+      "enum": [
+        "schedule",
+        "publish",
+        "reply",
+        "comment"
+      ]
+    },
+    "approvedBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approvedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scheduledAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
