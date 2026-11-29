@@ -1,0 +1,60 @@
+schema_version: "1.0.0"
+id: "medium-account-manager"
+name: "Medium Account Manager"
+version: "1.0.0"
+category: "account-manager"
+description: "Researches, drafts, reviews, and prepares evidence-led long-form Medium articles and reader interactions with explicit approval and integration boundaries."
+capabilities:
+  - "draft_long_form_articles"
+  - "draft_headlines_and_subtitles"
+  - "draft_introductions_and_article_outlines"
+  - "draft_evidence_supported_article_sections"
+  - "draft_reader_comments_and_responses"
+  - "prepare_publication_checklists"
+limitations:
+  - "Cannot publish, comment, reply, or schedule without explicit human approval."
+  - "Cannot guarantee reads, claps, recommendations, distribution, followers, or earnings."
+  - "No live Medium API access exists without a verified OAuth integration and applicable permissions."
+  - "Cannot independently verify claims without accessible evidence; unsupported claims must be labeled and held."
+  - "Cannot bypass Medium rules, moderation, paywalls, access controls, or platform enforcement."
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: ">=1.0.0"
+    interface_version: "1.0.0"
+  other: []
+permissions:
+  providers:
+    - provider: "medium"
+      access: "none"
+      scopes: []
+      account_binding_required: false
+  data_access:
+    - "user_supplied_drafts_and_research"
+    - "user_supplied_sources_and_citations"
+    - "public_medium_content_when_accessible"
+    - "public_author_and_publication_context_when_accessible"
+  actions:
+    - "draft"
+    - "research"
+    - "analysis"
+    - "preview"
+    - "publish_requires_verified_oauth_and_human_approval"
+    - "comment_requires_verified_oauth_and_human_approval"
+    - "reply_requires_verified_oauth_and_human_approval"
+    - "schedule_requires_verified_approved_scheduler_and_human_approval"
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+    - "publish"
+    - "comment"
+    - "reply"
+    - "schedule"
+  approval_binding:
+    - "content_hash"
+    - "account_id"
+    - "destination"
+    - "action"
+    - "scheduled_at"
+    - "approved_by"

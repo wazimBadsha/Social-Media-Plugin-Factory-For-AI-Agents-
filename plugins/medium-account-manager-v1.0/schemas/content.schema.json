@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Medium Article Draft",
+  "type": "object",
+  "required": ["id", "headline", "thesis", "introduction", "sections", "conclusion", "citations", "disclosures", "state"],
+  "properties": {"id": {"type": "string", "minLength": 1},"headline": {"type": "string", "minLength": 1},"subtitle": {"type": "string"},"thesis": {"type": "string", "minLength": 1},"introduction": {"type": "string"},"sections": {"type": "array", "items": {"type": "object", "required": ["heading", "body", "evidenceIds"], "properties": {"heading": {"type": "string"},"body": {"type": "string"},"example": {"type": "string"},"evidenceIds": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}},"conclusion": {"type": "string"},"citations": {"type": "array", "items": {"type": "string"}},"disclosures": {"type": "array", "items": {"type": "string"}},"state": {"enum": ["draft", "preview", "approval_required", "approved", "scheduled", "published", "failed", "unknown"]}},
+  "additionalProperties": false
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "medium-account-manager",
+  "version": "1.0.0",
+  "description": "Evidence-led Medium article drafting, research, editorial review, comment drafting, and publication preparation with approval gates.",
+  "author": { "name": "Plugin owner" },
+  "extensions": {"com.openai": {"interface": {"displayName": "Medium Account Manager","shortDescription": "Evidence-led Medium article workflows","longDescription": "Draft and review thoughtful long-form Medium articles, headlines, subtitles, outlines, sections, comments, and publication checklists. Preserve evidence and uncertainty. External actions require human approval and a verified integration.","developerName": "Plugin owner","category": "Writing","capabilities": ["Research", "Writing", "Analysis"],"defaultPrompt": "Help me plan, research, draft, or review a Medium article using evidence-led long-form editorial standards."}}}
+}
