@@ -1,0 +1,1 @@
+{"id":"cross-platform-repurposing","name":"Cross-Platform Repurposing Studio","version":"1.0.0","description":"Evidence-preserving, platform-native content repurposing for Reddit, Instagram, LinkedIn, and X.","platforms":["Reddit","Instagram","LinkedIn","X"],"entrypoint":"instructions/system.md"}

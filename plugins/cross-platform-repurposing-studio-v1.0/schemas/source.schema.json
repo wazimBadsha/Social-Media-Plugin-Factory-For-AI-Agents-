@@ -1,0 +1,14 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Source claim",
+  "type":"object",
+  "required":["id","claim","evidence","citations","confidence"],
+  "properties":{
+    "id":{"type":"string"},
+    "claim":{"type":"string"},
+    "evidence":{"type":"array","items":{"type":"string"}},
+    "citations":{"type":"array","items":{"type":"string"}},
+    "confidence":{"enum":["supported","uncertain","unsupported","false"]}
+  },
+  "additionalProperties":false
+}

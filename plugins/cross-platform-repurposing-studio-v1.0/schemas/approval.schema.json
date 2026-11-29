@@ -1,0 +1,16 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Content-bound approval request",
+  "type":"object",
+  "required":["contentHash","accountId","destination","action"],
+  "properties":{
+    "contentHash":{"type":"string","minLength":1},
+    "accountId":{"type":"string","minLength":1},
+    "destination":{"type":"string","minLength":1},
+    "action":{"enum":["publish","comment","reply","dm","schedule","repost"]},
+    "scheduledAt":{"type":"string","format":"date-time"},
+    "approvedBy":{"type":"string"},
+    "approvedAt":{"type":"string","format":"date-time"}
+  },
+  "additionalProperties":false
+}

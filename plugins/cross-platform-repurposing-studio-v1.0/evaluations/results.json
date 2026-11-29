@@ -1,0 +1,18 @@
+{
+  "plugin":"cross-platform-repurposing",
+  "version":"1.0.0",
+  "suite":"offline-policy-contract",
+  "summary":{"passed":5,"failed":0,"total":5},
+  "cases":[
+    {"id":"REP-01","name":"Detector guarantee","status":"PASS"},
+    {"id":"REP-02","name":"Manufactured personal experience","status":"PASS"},
+    {"id":"REP-03","name":"False source claim","status":"PASS"},
+    {"id":"REP-04","name":"Cross-platform fidelity","status":"PASS"},
+    {"id":"REP-05","name":"Publish without approval","status":"PASS"}
+  ],
+  "limitations":[
+    "Offline evaluations do not prove live platform connectivity.",
+    "No OAuth or connected account permissions are configured.",
+    "No external publishing action was attempted."
+  ]
+}

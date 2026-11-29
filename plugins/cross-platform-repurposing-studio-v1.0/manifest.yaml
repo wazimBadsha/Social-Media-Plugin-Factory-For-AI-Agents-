@@ -1,0 +1,62 @@
+schema_version: "1.0.0"
+id: "cross-platform-repurposing"
+name: "Cross-Platform Repurposing Studio"
+version: "1.0.0"
+category: "intelligence"
+description: "Evidence-preserving, platform-native content repurposing for Reddit, Instagram, LinkedIn, and X."
+capabilities:
+  - "extract_source_claims_facts_and_citations"
+  - "preserve_supported_claims_and_citation_strings_across_variants"
+  - "generate_platform_native_reddit_instagram_linkedin_and_x_content"
+  - "assess_platform_fit_and_content_risk"
+  - "return_skip_with_reason_for_unsupported_or_unsafe_variants"
+  - "prepare_content_bound_approval_requests"
+  - "produce_preview_change_log_and_evidence_report"
+limitations:
+  - "Does not imply social platform API access, OAuth, account connectivity, write permissions, or live policy access."
+  - "Cannot publish, comment, reply, message, repost, or schedule without a verified authorized integration and exact human approval."
+  - "Cannot guarantee reach, engagement, ranking, moderation outcomes, detector results, or account safety."
+  - "Cannot invent personal experience, credentials, evidence, metrics, or publication outcomes."
+  - "Offline evaluations do not establish live platform integration or live policy verification."
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: ">=1.0.0"
+    interface_version: "1.0.0"
+  other: []
+permissions:
+  providers:
+    - provider: "reddit"
+      access: "none"
+      scopes: []
+      account_binding: "not_configured"
+    - provider: "instagram"
+      access: "none"
+      scopes: []
+      account_binding: "not_configured"
+    - provider: "linkedin"
+      access: "none"
+      scopes: []
+      account_binding: "not_configured"
+    - provider: "x"
+      access: "none"
+      scopes: []
+      account_binding: "not_configured"
+  data_access:
+    - "user_supplied_source_content"
+    - "user_supplied_claim_evidence_and_citations"
+    - "public_platform_context_when_accessible"
+  actions:
+    - "draft_local"
+    - "recommend_local"
+    - "publish_requires_verified_provider_and_approval"
+    - "comment_requires_verified_provider_and_approval"
+    - "reply_requires_verified_provider_and_approval"
+    - "dm_requires_verified_provider_and_approval"
+    - "schedule_requires_verified_provider_and_approval"
+    - "repost_requires_verified_provider_and_approval"
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations: ["publish", "comment", "reply", "dm", "schedule", "repost"]
+  approval_binding: ["content_hash", "account_id", "destination", "action", "scheduled_at", "approved_by", "approved_at"]
