@@ -1,0 +1,30 @@
+id: cross-platform-repurposing
+version: 1.0.0
+platforms:
+  reddit:
+    audience: community_members
+    priority: relevance_and_useful_contribution
+    avoid: [unsolicited_self_promotion, spam, generic_cross_posting]
+  instagram:
+    audience: visual_first_short_form
+    hook: rain_first_0_to_1_2_seconds
+    creative: [faceless, no_logo, no_face]
+    avoid: [fake_metrics, fabricated_testimonials]
+  linkedin:
+    audience: professional_readers
+    priority: evidence_based_professional_authority
+    avoid: [inflated_expertise, unverified_project_ownership]
+  x:
+    audience: concise_context_rich_readers
+    priority: factual_concision
+    avoid: [engagement_bait, unsupported_claims]
+invariants:
+  preserve_claim_scope: true
+  preserve_citations: true
+  fabricate_personal_experience: false
+  copy_identical_variant_across_platforms: false
+  require_human_approval_for_external_actions: true
+  require_verified_provider_for_external_actions: true
+humanwrite_x:
+  required: false
+  fallback: local_editorial_review

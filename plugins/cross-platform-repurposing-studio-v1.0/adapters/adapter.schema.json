@@ -1,0 +1,13 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Repurposing Adapter",
+  "type":"object",
+  "required":["id","version","platforms","invariants"],
+  "properties":{
+    "id":{"type":"string","const":"cross-platform-repurposing"},
+    "version":{"type":"string"},
+    "platforms":{"type":"object","required":["reddit","instagram","linkedin","x"],"properties":{"reddit":{"type":"object"},"instagram":{"type":"object"},"linkedin":{"type":"object"},"x":{"type":"object"}},"additionalProperties":false},
+    "invariants":{"type":"object"}
+  },
+  "additionalProperties":true
+}
