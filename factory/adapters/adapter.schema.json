@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Platform Adapter",
+  "type": "object",
+  "required": [
+    "identity",
+    "audience",
+    "purpose",
+    "voice",
+    "rules",
+    "compliance"
+  ],
+  "properties": {
+    "identity": {
+      "type": "object"
+    },
+    "audience": {
+      "type": "object"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "voice": {
+      "type": "object"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "compliance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
