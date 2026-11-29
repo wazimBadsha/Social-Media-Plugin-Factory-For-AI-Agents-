@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/devto-hn-account-manager/content.schema.json",
+  "title": "Dev.to / Hacker News Content Draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contentId", "platform", "contentType", "body", "sourceIds", "claimIds", "codeExampleStatus", "evidenceStatus", "state"],
+  "properties": {
+    "contentId": {"type": "string", "minLength": 1},
+    "platform": {"enum": ["devto", "hacker_news"]},
+    "contentType": {"enum": ["devto_article", "devto_comment", "show_hn", "ask_hn", "hn_comment", "technical_explanation_review", "code_example_review"]},
+    "title": {"type": "string"},
+    "body": {"type": "string", "minLength": 1},
+    "disclosure": {"type": "string"},
+    "sourceIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "claimIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "codeExampleStatus": {"enum": ["not_applicable", "included_not_executed", "executed", "missing"]},
+    "evidenceStatus": {"enum": ["clear", "needs_evidence", "blocked"]},
+    "state": {"enum": ["draft", "reviewed", "previewed", "awaiting_approval", "approved", "scheduled", "published", "failed", "unknown"]},
+    "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

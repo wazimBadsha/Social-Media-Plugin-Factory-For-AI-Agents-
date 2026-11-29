@@ -1,0 +1,67 @@
+schema_version: "1.0.0"
+id: "devto-hn-account-manager"
+name: "Dev.to / Hacker News Account Manager"
+version: "1.0.0"
+category: "account-manager"
+description: "A developer-platform account manager for drafting, researching, reviewing, and previewing technical contributions for Dev.to and Hacker News, with human approval required for every external action."
+capabilities:
+  - "Dev.to article drafting"
+  - "Dev.to comment drafting"
+  - "Hacker News Show HN drafting"
+  - "Hacker News Ask HN drafting"
+  - "Hacker News comment drafting"
+  - "Technical explanation review"
+  - "Code example review"
+limitations:
+  - "Cannot publish, comment, reply, or schedule without explicit human approval and a verified authorized integration."
+  - "Cannot guarantee upvotes, front-page placement, reads, traffic, or other publication outcomes."
+  - "No live Dev.to or Hacker News API access is configured; API access requires verified OAuth or API credentials, account binding, scopes, and permissions."
+  - "Cannot independently authenticate or guarantee the truth of claims; evidence quality and uncertainty must be reported."
+  - "Cannot bypass Dev.to or Hacker News rules, moderation, rate limits, duplicate detection, or account restrictions."
+  - "No scheduler is connected by default; scheduling requires a separately authorized scheduler integration."
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: ">=1.0.0"
+    interface_version: "1.0.0"
+  other: []
+permissions:
+  providers:
+    - provider: "Dev.to"
+      access: "none"
+      scopes: []
+      account_binding_required: true
+    - provider: "Hacker News"
+      access: "none"
+      scopes: []
+      account_binding_required: true
+    - provider: "Approved external scheduler"
+      access: "none"
+      scopes: []
+      account_binding_required: true
+  data_access:
+    - "user_supplied_content"
+    - "user_supplied_code_and_repository_context"
+    - "public_technical_sources_when_available"
+    - "public_platform_posts_and_comments_when_available"
+    - "locally_generated_drafts_and_previews"
+  actions:
+    - "draft"
+    - "research"
+    - "analysis"
+    - "preview"
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+    - "publish"
+    - "comment"
+    - "reply"
+    - "schedule"
+  approval_binding:
+    - "content_hash"
+    - "account_id"
+    - "destination"
+    - "action"
+    - "scheduled_at"
+    - "approved_by"
