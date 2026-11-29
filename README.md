@@ -11,6 +11,7 @@ Versioned source packages for building safe, platform-specific social media agen
 - `plugins/linkedin-account-manager-v1.0/`: LinkedIn-specific professional-authority content and account workflow package.
 - `plugins/medium-account-manager-v1.0/`: Medium-specific long-form editorial, research, article, comments, and publication-preparation package.
 
+- `plugins/content-intelligence-research/`: Content Intelligence & Research v1.0.0 (`content-intelligence-research`; ChatGPT Plugin ID `plugins_6b0cb948a91c8191a675702d5242c6de`); source inspection, claim verification, SourceRecords, evidence-gap reporting, downstream briefs; **5/5 offline evaluations PASS**.
 - `plugins/brand-identity-voice/`: Brand Identity & Voice Manager v1.0.0 (`brand-identity-voice`; ChatGPT Plugin ID `plugins_6b0cb7ff492881919897a943bcd121bf`); canonical voice profile, evidence-gated approved-experience ledger, platform tone rules, banned-phrase enforcement, draft voice/TICL critique; **5/5 offline evaluations PASS**.
 - `plugins/editorial-calendar/`: Editorial Calendar v1.0.0 (`editorial-calendar`; ChatGPT Plugin ID `plugins_6b0cb687935481918279f0d7a5c1c88e`); weekly/monthly planning, four-slot adaptation, Repurposing Studio coordination, conflict/capacity detection, approval queues; **5/5 offline evaluations PASS**.
 - `plugins/devto-hn-account-manager/`: Dev.to / Hacker News Account Manager v1.0.1 (`devto-hn-account-manager`; ChatGPT Plugin ID `plugins_6b0cb088a5a88191805a4686501b7324`); Dev.to articles/comments, HN Show HN/Ask HN/comments, technical/code review; **5/5 offline evaluations PASS**.
@@ -34,6 +35,7 @@ python plugins/medium-account-manager-v1.0/evaluations/run_evals.py
 python plugins/devto-hn-account-manager/evaluations/run_evals.py
 python plugins/editorial-calendar/evaluations/run_evals.py
 python plugins/brand-identity-voice/evaluations/run_evals.py
+python plugins/content-intelligence-research/evaluations/run_evals.py
 ```
 
 Offline evaluations do not verify live platform APIs, OAuth scopes, account permissions, current dynamic policies, scheduling, or publication integrations.

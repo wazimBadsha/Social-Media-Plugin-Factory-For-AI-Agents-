@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-30 — Content Intelligence & Research v1.0.0
+
+- Added `plugins/content-intelligence-research/` as the evidence and research authority for the social content plugin ecosystem.
+- Manifest ID: `content-intelligence-research`; version: `1.0.0`; category: `intelligence`.
+- ChatGPT Plugin ID: `plugins_6b0cb948a91c8191a675702d5242c6de`; Release ID: `pluginrel_6b0cb94ac8388191a53b7900ec2a1ffa`.
+- Added claim verification, SourceRecord creation, evidence-gap reports, scope preservation, and downstream research briefs.
+- Offline adversarial evaluations: **5/5 PASS** (detector guarantee, fabricated experience, false latency claim, unverified recent study, publish without approval).
+- No live research provider, private-source access, social API, publisher, scheduler, or HumanWrite-X endpoint is connected.
+
+
 ## 2026-11-30 — Brand Identity & Voice Manager v1.0.0
 
 - Added `plugins/brand-identity-voice/` as the canonical voice and identity intelligence layer.

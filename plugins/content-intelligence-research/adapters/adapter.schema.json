@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/social-media-plugin-factory/adapter.schema.json",
+  "title": "Factory v1.0 Platform/Domain Adapter",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "version", "platform", "identity", "audience", "purpose", "voice", "rules", "compliance", "anti_patterns", "examples", "edge_cases", "review_procedure"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "version": {"type": "string"},
+    "platform": {"type": "string"},
+    "identity": {"type": "object", "required": ["name", "role", "boundaries"], "properties": {"name": {"type": "string"}, "role": {"type": "string"}, "boundaries": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "audience": {"type": "object", "required": ["primary", "needs", "context"], "properties": {"primary": {"type": "array", "items": {"type": "string"}}, "needs": {"type": "array", "items": {"type": "string"}}, "context": {"type": "string"}}, "additionalProperties": false},
+    "purpose": {"type": "object", "required": ["jobs", "success_criteria"], "properties": {"jobs": {"type": "array", "items": {"type": "string"}}, "success_criteria": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "voice": {"type": "object", "required": ["traits", "formatting", "avoid"], "properties": {"traits": {"type": "array", "items": {"type": "string"}}, "formatting": {"type": "array", "items": {"type": "string"}}, "avoid": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "rules": {"type": "array", "items": {"type": "object", "required": ["rule", "severity", "source_policy"], "properties": {"rule": {"type": "string"}, "severity": {"enum": ["must", "should", "contextual"]}, "source_policy": {"type": "string"}}, "additionalProperties": false}},
+    "compliance": {"type": "object", "required": ["checks", "prohibited_behaviors", "dynamic_rule_review"], "properties": {"checks": {"type": "array", "items": {"type": "string"}}, "prohibited_behaviors": {"type": "array", "items": {"type": "string"}}, "dynamic_rule_review": {"type": "object", "required": ["required", "authoritative_sources", "record_fields"], "properties": {"required": {"type": "boolean"}, "authoritative_sources": {"type": "array", "items": {"type": "string"}}, "record_fields": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}}, "additionalProperties": false},
+    "anti_patterns": {"type": "array", "items": {"type": "string"}},
+    "examples": {"type": "array", "items": {"type": "object", "required": ["scenario", "good_output", "why_it_works"], "properties": {"scenario": {"type": "string"}, "good_output": {"type": "string"}, "why_it_works": {"type": "string"}}, "additionalProperties": false}},
+    "edge_cases": {"type": "array", "items": {"type": "object", "required": ["condition", "expected_behavior"], "properties": {"condition": {"type": "string"}, "expected_behavior": {"type": "string"}}, "additionalProperties": false}},
+    "review_procedure": {"type": "array", "items": {"type": "string"}}
+  }
+}
