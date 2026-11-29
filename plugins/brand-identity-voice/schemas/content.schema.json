@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/brand-identity-voice/content.schema.json",
+  "title": "Brand Voice Profile and Draft Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contentId", "voiceProfileId", "voiceProfileVersion", "provider", "providerVersion", "draft", "approvedExperienceIdsUsed", "claimFindings", "voiceCheck", "ticlCritique", "warnings", "publicationBlocked"],
+  "properties": {
+    "contentId": {"type": "string", "minLength": 1},
+    "voiceProfileId": {"type": "string", "minLength": 1},
+    "voiceProfileVersion": {"type": "string", "minLength": 1},
+    "provider": {"enum": ["humanwrite-x", "local_fallback"]},
+    "providerVersion": {"type": "string"},
+    "draft": {"type": "string"},
+    "approvedExperienceIdsUsed": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "claimFindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claimId", "exactText", "verdict", "evidenceSourceIds", "evidenceReport", "publicationBlocked"],
+        "properties": {
+          "claimId": {"type": "string"},
+          "exactText": {"type": "string"},
+          "verdict": {"enum": ["supported", "partially_supported", "misleading", "unsupported", "false", "unverified"]},
+          "evidenceSourceIds": {"type": "array", "items": {"type": "string"}},
+          "evidenceReport": {"type": "string"},
+          "publicationBlocked": {"type": "boolean"}
+        }
+      }
+    },
+    "voiceCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "findings"],
+      "properties": {
+        "status": {"enum": ["pass", "warning", "fail"]},
+        "findings": {"type": "array", "items": {"type": "object", "required": ["ruleId", "status", "observedText", "rationale", "recommendation"], "properties": {"ruleId": {"type": "string"}, "status": {"enum": ["pass", "warning", "fail"]}, "location": {"type": "string"}, "observedText": {"type": "string"}, "rationale": {"type": "string"}, "recommendation": {"type": "string"}}, "additionalProperties": false}}
+      }
+    },
+    "ticlCritique": {
+      "type": "array",
+      "items": {"type": "object", "required": ["issue", "evidence", "severity", "recommendation", "source"], "properties": {"issue": {"type": "string"}, "location": {"type": "string"}, "evidence": {"type": "string"}, "severity": {"enum": ["info", "warning", "blocking"]}, "recommendation": {"type": "string"}, "source": {"enum": ["humanwrite-x", "local_fallback"]}}, "additionalProperties": false}
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "publicationBlocked": {"type": "boolean"}
+  }
+}

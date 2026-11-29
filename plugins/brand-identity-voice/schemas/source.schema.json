@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/brand-identity-voice/source.schema.json",
+  "title": "Approved Experience Evidence Source",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sourceId", "title", "sourceType", "supportsStatement", "limitations"],
+  "properties": {
+    "sourceId": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "sourceType": {"enum": ["user_supplied", "official_record", "public_source", "measurement", "other"]},
+    "url": {"type": "string", "format": "uri"},
+    "documentRef": {"type": "string"},
+    "publisher": {"type": "string"},
+    "publishedAt": {"type": "string"},
+    "retrievedAt": {"type": "string", "format": "date-time"},
+    "supportsStatement": {"type": "string", "minLength": 1},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "anyOf": [{"required": ["url"]}, {"required": ["documentRef"]}]
+}

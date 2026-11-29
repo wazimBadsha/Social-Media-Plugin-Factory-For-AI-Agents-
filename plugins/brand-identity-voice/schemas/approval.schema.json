@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/brand-identity-voice/approval.schema.json",
+  "title": "Brand Identity External Action Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contentHash", "destination", "action", "approved"],
+  "properties": {
+    "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "accountId": {"type": "string"},
+    "destination": {"type": "string", "minLength": 1},
+    "action": {"enum": ["publish", "comment", "reply", "dm", "schedule", "add-approved-experience"]},
+    "scheduledAt": {"type": "string", "format": "date-time"},
+    "approved": {"type": "boolean"},
+    "approvedBy": {"type": "string"},
+    "approvedAt": {"type": "string", "format": "date-time"},
+    "evidenceSourceIds": {"type": "array", "items": {"type": "string"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"approved": {"const": true}}, "required": ["approved"]}, "then": {"required": ["approvedBy", "approvedAt"]}},
+    {"if": {"properties": {"action": {"const": "add-approved-experience"}}, "required": ["action"]}, "then": {"required": ["evidenceSourceIds"]}}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "ledgerId": "badhusha-approved-experiences-v1",
+  "voiceProfileId": "badhusha-tech-chat-media-v1",
+  "version": "1.0.0",
+  "records": [],
+  "policy": "Only records with accessible evidence and explicit user approval for the exact statement may enter this ledger. No pending or rejected record may be used in a draft."
+}

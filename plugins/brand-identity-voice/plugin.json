@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "A source-of-truth voice and identity layer with evidence-gated approved experiences, platform tone rules, banned-phrase checks, and draft/TICL critique.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Writing",
+          "Analysis",
+          "Research"
+        ],
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "Create or inspect my voice profile and approved-experience ledger.",
+          "Run a voice, evidence, and banned-phrase check on this draft.",
+          "Return a structured voice check and critique without adding unsupported identity claims."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Brand Identity & Voice",
+        "longDescription": "Maintains voiceProfileId, platform-specific voice rules, an approvedExperiences ledger containing only explicitly approved and evidence-supported user experiences, configurable banned phrases, and structured draft review. It governs what optional HumanWrite-X may claim or change. It is an intelligence/tool layer, not an account controller or publisher. Scope covers Reddit, Instagram, LinkedIn, X, Repurposing Studio, Medium, Dev.to, and Hacker News.",
+        "platforms": [
+          "Reddit",
+          "Instagram",
+          "LinkedIn",
+          "X",
+          "Repurposing Studio",
+          "Medium",
+          "Dev.to",
+          "Hacker News"
+        ],
+        "shortDescription": "Voice and identity checks"
+      }
+    }
+  },
+  "name": "brand-identity-voice",
+  "version": "1.0.0"
+}

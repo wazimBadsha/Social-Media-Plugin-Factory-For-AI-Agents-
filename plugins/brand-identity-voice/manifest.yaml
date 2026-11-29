@@ -1,0 +1,65 @@
+schema_version: "1.0.0"
+id: "brand-identity-voice"
+name: "Brand Identity & Voice Manager"
+version: "1.0.0"
+category: "intelligence"
+description: "Maintains a versioned brand voice profile and evidence-gated approved-experience ledger, then checks drafts for voice consistency, identity integrity, and unsupported claims."
+capabilities:
+  - "create_and_version_voice_profile_id"
+  - "define_platform_specific_tone_and_voice_rules"
+  - "maintain_user_verified_approved_experiences_ledger"
+  - "maintain_and_enforce_banned_phrases"
+  - "review_drafts_for_voice_consistency"
+  - "return_voice_check_and_structured_ticl_critique"
+limitations:
+  - "Cannot invent, infer, or embellish personal experiences, credentials, employment, opinions, or project ownership."
+  - "Cannot guarantee reach, engagement, detector outcomes, or publication results."
+  - "No live platform, profile, account, or HumanWrite-X API access is assumed or connected by default."
+  - "Cannot verify employment, metrics, or other claims without accessible evidence."
+  - "Cannot bypass platform rules, moderation, privacy controls, or access restrictions."
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: ">=1.0.0"
+    interface_version: "1.0.0"
+  other: []
+permissions:
+  providers:
+    - provider: "HumanWrite-X"
+      access: "none"
+      scopes: []
+      account_binding_required: false
+    - provider: "Brand identity evidence store"
+      access: "none"
+      scopes: []
+      account_binding_required: false
+  data_access:
+    - "user_supplied_voice_preferences"
+    - "user_supplied_drafts"
+    - "user_supplied_experience_claims_and_evidence"
+    - "approved_experiences_ledger"
+    - "platform_specific_voice_rules"
+    - "user_supplied_or_accessible_public_sources"
+  actions:
+    - "draft"
+    - "research"
+    - "analysis"
+    - "preview"
+    - "voice_check"
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+    - "publish"
+    - "comment"
+    - "reply"
+    - "dm"
+    - "schedule"
+    - "add-approved-experience"
+  approval_binding:
+    - "content_hash"
+    - "account_id"
+    - "destination"
+    - "action"
+    - "scheduled_at"
+    - "approved_by"
