@@ -1,0 +1,30 @@
+schema_version: "1.0"
+id: reddit-account-manager
+name: Reddit Account Manager
+version: 1.0.0
+category: account-manager
+description: Research, draft, review, and manage Reddit account contributions with explicit approval gates.
+capabilities:
+  - subreddit rule review
+  - contribution classification
+  - content drafting
+  - risk assessment
+  - claim verification
+  - approval-bound previews
+limitations:
+  - no Reddit OAuth or account binding configured
+  - no live publishing integration configured
+  - subreddit policies must be checked at use time
+  - heuristics are conservative defaults, not universal Reddit policy
+permissions:
+  reddit_access: none
+  scopes: []
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  actions: [schedule, publish, reply, comment]
+  binding: [content_hash, account_id, destination, action, scheduled_at, approved_by, approved_at]
+dependencies:
+  humanwrite_x:
+    required: false
+    interface_version: 1.0.0
