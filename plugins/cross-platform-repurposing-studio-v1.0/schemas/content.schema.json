@@ -1,0 +1,13 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Repurposing Result",
+  "type":"object",
+  "required":["sourceClaims","drafts","evidenceReport"],
+  "properties":{
+    "sourceClaims":{"type":"array","items":{"type":"object","required":["id","claim","evidence","citations","confidence"]}},
+    "drafts":{"type":"array","items":{"type":"object","required":["platform","state","citations","risks"],"properties":{"platform":{"enum":["reddit","instagram","linkedin","x"]},"state":{"type":"string"},"body":{"type":"string"},"citations":{"type":"array","items":{"type":"string"}},"skippedReason":{"type":"string"},"risks":{"type":"array","items":{"type":"string"}}}},
+    "approvalRequest":{"$ref":"approval.schema.json"},
+    "evidenceReport":{"type":"array","items":{"type":"string"}}
+  },
+  "additionalProperties":false
+}

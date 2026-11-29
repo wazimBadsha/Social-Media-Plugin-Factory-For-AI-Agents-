@@ -1,0 +1,20 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Social Media Plugin Manifest",
+  "type":"object",
+  "required":["schema_version","id","name","version","category","description","capabilities","limitations","dependencies","permissions","approval_required"],
+  "properties":{
+    "schema_version":{"type":"string"},
+    "id":{"type":"string"},
+    "name":{"type":"string"},
+    "version":{"type":"string"},
+    "category":{"type":"string"},
+    "description":{"type":"string"},
+    "capabilities":{"type":"array","items":{"type":"string"}},
+    "limitations":{"type":"array","items":{"type":"string"}},
+    "dependencies":{"type":"object"},
+    "permissions":{"type":"object"},
+    "approval_required":{"type":"object"}
+  },
+  "additionalProperties":false
+}
