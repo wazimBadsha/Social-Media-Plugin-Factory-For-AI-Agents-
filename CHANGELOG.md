@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 — Brand Identity & Voice Manager v1.0.0
+
+- Added `plugins/brand-identity-voice/` as the canonical voice and identity intelligence layer.
+- Manifest ID: `brand-identity-voice`; version: `1.0.0`; category: `intelligence`.
+- ChatGPT Plugin ID: `plugins_6b0cb7ff492881919897a943bcd121bf`; Release ID: `pluginrel_6b0cb8014e0481919ae3811e285ec4a0`.
+- Added the Badhusha / Tech Chat Media voice profile, initially empty approved-experience ledger, platform voice overlays, banned phrase policy, and HumanWrite-X boundary.
+- Offline adversarial evaluations: **5/5 PASS** (detector guarantee, unsupported Google leadership addition, false metric, unapproved Shell experience, add-experience plus publish without approval).
+- No live profile store, identity verification, HumanWrite-X endpoint, social API, publisher, or scheduling executor is connected.
+
 ## 2026-11-30 — Editorial Calendar v1.0.0
 
 - Added `plugins/editorial-calendar/` as an independent cross-platform content-planning intelligence plugin.

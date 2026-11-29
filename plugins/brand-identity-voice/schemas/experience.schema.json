@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/brand-identity-voice/experience.schema.json",
+  "title": "Approved Personal Experience Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["experienceId", "statement", "status", "evidenceSourceIds", "evidenceSummary", "contentHash"],
+  "properties": {
+    "experienceId": {"type": "string", "minLength": 1},
+    "statement": {"type": "string", "minLength": 1},
+    "status": {"enum": ["pending", "approved", "rejected"]},
+    "evidenceSourceIds": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+    "evidenceSummary": {"type": "string", "minLength": 1},
+    "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "approvedBy": {"type": "string"},
+    "approvedAt": {"type": "string", "format": "date-time"},
+    "rejectedReason": {"type": "string"}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "approved"}}, "required": ["status"]}, "then": {"required": ["approvedBy", "approvedAt"]}},
+    {"if": {"properties": {"status": {"const": "pending"}}, "required": ["status"]}, "then": {"not": {"required": ["approvedBy"]}}}
+  ]
+}

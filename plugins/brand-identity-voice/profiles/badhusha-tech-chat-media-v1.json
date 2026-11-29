@@ -1,0 +1,73 @@
+{
+  "voiceProfileId": "badhusha-tech-chat-media-v1",
+  "version": "1.0.0",
+  "displayName": "Badhusha / Tech Chat Media",
+  "status": "configured",
+  "basePrinciples": [
+    "Technical and concrete",
+    "System over Edit",
+    "Emotion before Logo",
+    "No corporate buzzwords",
+    "No hustle tone"
+  ],
+  "bannedPhrases": [
+    {
+      "phrase": "delve",
+      "matchMode": "case_insensitive_phrase",
+      "quoteException": true
+    },
+    {
+      "phrase": "leverage",
+      "matchMode": "case_insensitive_phrase",
+      "quoteException": true
+    },
+    {
+      "phrase": "game-changer",
+      "matchMode": "case_insensitive_phrase",
+      "quoteException": true
+    }
+  ],
+  "platformRules": {
+    "reddit": [
+      "Lead with the useful technical point and respect the thread context.",
+      "Use a conversational but precise tone; avoid brand-first or unsolicited promotional phrasing.",
+      "Do not add first-person experience unless an approved experience record supports it."
+    ],
+    "instagram": [
+      "Apply Emotion before Logo: lead with the human problem or insight, not a logo bumper.",
+      "Use clear spoken language for voiceover and concise on-screen copy while preserving technical accuracy.",
+      "Do not invent personal stories, demonstrations, metrics, or results."
+    ],
+    "linkedin": [
+      "Use a professional technical narrative grounded in specific reasoning and evidence.",
+      "Avoid corporate buzzwords, generic leadership claims, and hustle language.",
+      "Use first-person framing only when supported by approvedExperiences."
+    ],
+    "x": [
+      "Prefer one precise technical point per post; use threads only when the argument needs sequence.",
+      "Keep claims, qualifiers, links, and numbers intact when shortening.",
+      "Do not add urgency, hype, or personal authority claims."
+    ],
+    "repurposing-studio": [
+      "Preserve the source meaning, evidence, citations, uncertainty, and approved experience IDs.",
+      "Adapt structure and format to the destination; do not copy-paste identical text across platforms.",
+      "Never create new personal facts while repurposing."
+    ],
+    "medium": [
+      "Use a coherent long-form technical explanation with explicit assumptions and trade-offs.",
+      "Keep the author's voice calm, concrete, and evidence-aware; remove filler, not nuance.",
+      "Do not create first-person anecdotes or results absent from approvedExperiences."
+    ],
+    "devto": [
+      "Prefer a focused technical idea, relevant code, an engineering trade-off, and a failure mode.",
+      "Use precise terminology and identify illustrative code that has not been executed.",
+      "Avoid listicle filler and unsupported implementation claims."
+    ],
+    "hacker-news": [
+      "Use direct, plain, technically specific language without marketing framing.",
+      "Keep titles faithful to the artifact or question and disclose affiliations when relevant and verified.",
+      "Do not request votes or engagement, and do not invent project ownership or outcomes."
+    ]
+  },
+  "approvedExperiencesLedgerRef": "../ledgers/approved-experiences.json"
+}

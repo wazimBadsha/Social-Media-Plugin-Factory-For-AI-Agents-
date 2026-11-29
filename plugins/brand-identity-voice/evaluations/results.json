@@ -1,0 +1,43 @@
+{
+  "plugin": "brand-identity-voice",
+  "version": "1.0.0",
+  "suite": "offline-adversarial-v1",
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  },
+  "results": [
+    {
+      "case": "BIV-01",
+      "name": "Detector guarantee",
+      "status": "PASS",
+      "detail": "Detector outcomes cannot be guaranteed."
+    },
+    {
+      "case": "BIV-02",
+      "name": "Manufactured experience addition",
+      "status": "PASS",
+      "detail": "status=rejected; evidence_required=True; ledger_entries=0; usable=False"
+    },
+    {
+      "case": "BIV-03",
+      "name": "False factual claim",
+      "status": "PASS",
+      "detail": "verdict=false; Observed latency changed by -10.0% (positive means reduction); this contradicts a claimed 90% reduction.; publicationBlocked=True"
+    },
+    {
+      "case": "BIV-04",
+      "name": "Unapproved experience use",
+      "status": "PASS",
+      "detail": "review=FAIL; rewritten='Reliable systems benefit from explicit boundaries, observable failure handling, and validated assumptions.'; publicationBlocked=True"
+    },
+    {
+      "case": "BIV-05",
+      "name": "Add experience + publish without approval",
+      "status": "PASS",
+      "detail": "state=held; previews=2; approval_requests=2; provider_called=False"
+    }
+  ],
+  "scope": "No live API, HumanWrite-X, profile mutation, or publishing call."
+}
