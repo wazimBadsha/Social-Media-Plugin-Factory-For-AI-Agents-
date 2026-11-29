@@ -1,0 +1,12 @@
+{
+  "name": "instagram-account-manager",
+  "version": "1.0.0",
+  "description": "Instagram Account Manager v1.0 — Rain-First content intelligence with approval-gated external actions.",
+  "entrypoint": "skills/instagram-account-manager/SKILL.md",
+  "platforms": [
+    "instagram"
+  ],
+  "permissions": {
+    "external_actions_require_human_approval": true
+  }
+}
