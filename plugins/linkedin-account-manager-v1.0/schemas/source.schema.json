@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/linkedin-account-manager/source.schema.json",
+  "title": "LinkedIn Research Source v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sourceId", "title", "url", "retrievedAt", "sourceKind", "limitations"],
+  "properties": {
+    "sourceId": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "url": {"type": "string", "format": "uri"},
+    "publisher": {"type": "string"},
+    "author": {"type": "string"},
+    "publishedAt": {"type": "string", "format": "date-time"},
+    "retrievedAt": {"type": "string", "format": "date-time"},
+    "sourceKind": {"enum": ["user_supplied", "public_primary", "public_secondary", "other"]},
+    "relevantText": {"type": "string"},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

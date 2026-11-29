@@ -1,0 +1,78 @@
+schema_version: "1.0.0"
+id: linkedin-account-manager
+name: LinkedIn Account Manager
+version: 1.0.0
+category: account-manager
+description: >-
+  An independently installable LinkedIn professional-authority intelligence plugin for
+  evidence-led insight posts, document/carousel drafts, comments, profile About and
+  Experience drafting support, credibility review, and useful hooks and save triggers.
+platforms:
+  - linkedin
+capabilities:
+  - Professional insight post drafting
+  - Carousel and document post drafting
+  - Comment drafting
+  - Profile About and Experience drafting support
+  - Credibility review
+  - LinkedIn-specific hook and Save Trigger design
+limitations:
+  - Cannot publish without human approval.
+  - Cannot guarantee reach, impressions, engagement, jobs, interviews, or other outcomes.
+  - No live LinkedIn API access without verified OAuth configuration and required permissions.
+  - Cannot independently verify employment history, credentials, project ownership, or personal experience.
+  - Cannot bypass LinkedIn rules, rate limits, platform safeguards, or automation restrictions.
+dependencies:
+  humanwrite_x:
+    required: false
+    version: ">=1.0.0"
+    interface_version: "1.0.0"
+  other_plugins: []
+permissions:
+  providers:
+    - provider: linkedin
+      access: none
+      scopes: []
+      account_binding_required: true
+  data_access:
+    - User-provided professional profile facts and approved source material
+    - Public professional sources supplied or retrieved during a research task
+    - User-provided draft content and explicitly supplied account context
+  actions:
+    - draft
+    - research
+    - analysis
+    - preview
+    - publish (not connected; approval and verified integration required)
+    - comment (not connected; approval and verified integration required)
+    - reply (not connected; approval and verified integration required)
+    - dm (not connected; approval and verified integration required)
+    - schedule (not connected; approval and verified integration required)
+  secrets_required: []
+approval:
+  requires_human_approval_for:
+    - publish
+    - comment
+    - reply
+    - dm
+    - schedule
+  auto_allowed:
+    - draft
+    - research
+    - analysis
+    - preview
+approval_required:
+  all_external_actions: true
+  operations:
+    - publish
+    - comment
+    - reply
+    - dm
+    - schedule
+  approval_binding:
+    - content_hash
+    - account_id
+    - destination
+    - action
+    - scheduled_at
+    - approved_by

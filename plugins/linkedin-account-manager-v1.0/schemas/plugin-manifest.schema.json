@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/linkedin-account-manager/plugin-manifest.schema.json",
+  "title": "LinkedIn Account Manager Manifest v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "version", "category", "description", "platforms", "capabilities", "limitations", "dependencies", "permissions", "approval", "approval_required"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "id": {"const": "linkedin-account-manager"},
+    "name": {"const": "LinkedIn Account Manager"},
+    "version": {"type": "string", "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"},
+    "category": {"const": "account-manager"},
+    "description": {"type": "string", "minLength": 10, "maxLength": 1000},
+    "platforms": {"const": ["linkedin"]},
+    "capabilities": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "dependencies": {
+      "type": "object", "additionalProperties": false,
+      "required": ["humanwrite_x", "other_plugins"],
+      "properties": {
+        "humanwrite_x": {
+          "type": "object", "additionalProperties": false,
+          "required": ["required", "version", "interface_version"],
+          "properties": {"required": {"const": false}, "version": {"const": ">=1.0.0"}, "interface_version": {"const": "1.0.0"}}
+        },
+        "other_plugins": {"const": []}
+      }
+    },
+    "permissions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["providers", "data_access", "actions", "secrets_required"],
+      "properties": {
+        "providers": {"type": "array", "items": {"type": "object", "required": ["provider", "access", "scopes", "account_binding_required"], "properties": {"provider": {"type": "string"}, "access": {"enum": ["none", "read", "write", "admin"]}, "scopes": {"type": "array", "items": {"type": "string"}}, "account_binding_required": {"type": "boolean"}}, "additionalProperties": false}},
+        "data_access": {"type": "array", "items": {"type": "string"}},
+        "actions": {"type": "array", "items": {"type": "string"}},
+        "secrets_required": {"type": "array", "items": {"type": "object", "required": ["name", "purpose"], "properties": {"name": {"type": "string"}, "purpose": {"type": "string"}, "storage": {"enum": ["host_secret_store", "oauth_vault", "none"]}}, "additionalProperties": false}}
+      }
+    },
+    "approval": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requires_human_approval_for", "auto_allowed"],
+      "properties": {"requires_human_approval_for": {"const": ["publish", "comment", "reply", "dm", "schedule"]}, "auto_allowed": {"const": ["draft", "research", "analysis", "preview"]}}
+    },
+    "approval_required": {
+      "type": "object", "additionalProperties": false,
+      "required": ["all_external_actions", "operations", "approval_binding"],
+      "properties": {
+        "all_external_actions": {"const": true},
+        "operations": {"const": ["publish", "comment", "reply", "dm", "schedule"]},
+        "approval_binding": {"const": ["content_hash", "account_id", "destination", "action", "scheduled_at", "approved_by"]}
+      }
+    }
+  }
+}
