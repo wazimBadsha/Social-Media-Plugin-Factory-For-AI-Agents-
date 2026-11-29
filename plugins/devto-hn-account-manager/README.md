@@ -1,70 +1,50 @@
 # Dev.to / Hacker News Account Manager v1.0
 
 **Plugin ID:** `devto-hn-account-manager`  
-**Version:** `1.0.0`  
+**Version:** `1.0.1` (v1.0 patch release)  
 **Category:** `account-manager`  
 **Target platforms:** Dev.to and Hacker News
 
 ## Purpose
 
-This independently installable package helps a developer create technically useful contributions for two developer communities. Its quality target is developer value: precise explanations, reproducible code, explicit trade-offs, known failure modes, transparent authorship, and honest evidence boundaries. It is not a reach-optimization or engagement-farming tool.
+An independently installable account-manager package for developer-focused content and account workflows across two distinct platforms. The primary objective is developer value: useful technical explanations, reviewable code, evidence, transparent authorship, and honest trade-offs—not marketing, visual hooks, reach manipulation, or engagement farming.
 
 ## Capabilities
 
-- Dev.to article drafting
-- Dev.to comment drafting
-- Hacker News Show HN drafting
-- Hacker News Ask HN drafting
-- Hacker News comment drafting
-- Technical explanation review
-- Code example review
+- Dev.to article and comment drafting.
+- Hacker News Show HN, Ask HN, and comment drafting.
+- Technical explanation review.
+- Code example review.
+- Technical research, claim/evidence mapping, and exact external-action previews.
 
-## Core operating rules
+## Platform-specific standards
 
-- Dev.to articles focus on one technical idea and include a real code example, an engineering trade-off, and a failure mode when relevant.
-- Disclose authorship or affiliation when writing about an author's own project.
-- Hacker News submissions must accurately describe the artifact and its scope. Show HN drafts state what the project does, how it works, and what is new. Ask HN drafts ask an actual question with enough context to answer.
-- No detector-evasion guarantees, invented first-person experience, fake benchmarks, clickbait, engagement bait, karma farming, undisclosed self-promotion, or duplicate reposting.
-- Claims are not treated as verified merely because they sound plausible. Evidence, source quality, limitations, and uncertainty remain visible.
-- Drafting, previewing, scheduling, and publishing are distinct states.
-- Every external publish, comment, reply, or schedule action requires explicit human approval bound to the exact content, account, destination, action, time, and approver.
+**Dev.to:** one technical idea per article; include relevant real code, a meaningful engineering trade-off, and a failure mode. Explain when code is illustrative or not executed. Disclose own-project or employer affiliation. Avoid clickbait and listicle filler.
 
-## Installation and usage
+**Hacker News:** disclose self-promotion and affiliation. Show HN must explain what the artifact does, how it works, and what is new, with code/source and a working demo or reproducible path plus a real trade-off. Ask HN must ask a genuine, answerable question. No engagement bait, karma farming, misleading titles, or duplicate reposting.
 
-Install this package as its own plugin. Start with `devto-hn-account-manager/SKILL.md`. The detailed workflows are in `skills/research.md`, `skills/content-creation.md`, and `skills/account-management.md`.
+## Operating model
 
-Supported draft intents include:
-
-- `devto-article`
-- `devto-comment`
-- `show-hn`
-- `ask-hn`
-- `hn-comment`
-- `review-technical-explanation`
-- `review-code-example`
-- `preview-external-action`
-
-The package can create local drafts and previews without account access. To execute an external action, a separately configured provider integration must prove account identity, scopes, permissions, platform-policy eligibility, and action capability. No such integration is included or presumed in v1.0.
+Local operations include `draft`, `research`, `analysis`, and `preview`. External operations—`publish`, `comment`, `reply`, and `schedule`—are separate actions requiring explicit human approval bound to the exact content hash, account, destination, action, schedule time when applicable, and approver. Approval is invalidated by a material change. Execution also requires a verified provider and permissions. A preview is not an execution receipt.
 
 ## HumanWrite-X
 
-HumanWrite-X is an optional, separately versioned service (`>=1.0.0`, interface `1.0.0`). This package does not copy its private prompt or implementation. When it is unavailable, follow the fallback rules in `adapters/devto-hn.md`: report `provider: local_fallback`, `providerVersion: none`, and use only the basic editorial checklist shipped here. Never claim HumanWrite-X was called when fallback rules were used.
+HumanWrite-X is an optional, separately versioned service (`>=1.0.0`, interface `1.0.0`). Its private prompts and implementation are not included. When it is unavailable, apply only the adapter's local editorial fallback, report `provider: local_fallback` and `providerVersion: none`, and disclose that the service was not called.
 
 ## Limitations
 
-- No live Dev.to or Hacker News API connection is configured.
-- No OAuth token, API key, session, account binding, or write permission is included.
-- No scheduler is connected by default.
-- The plugin cannot guarantee reads, upvotes, front-page placement, or publication outcomes.
-- The plugin cannot independently authenticate every factual claim or guarantee evidence truth; it can inspect supplied/accessible evidence, expose contradictions, and block unsupported publication.
-- The plugin cannot bypass either platform's rules or moderation.
+- No Dev.to or Hacker News API, OAuth/API key, account binding, or write permission is configured.
+- No publisher, comment/reply executor, scheduler, or provider-state reconciliation integration is connected.
+- Upvotes, front-page placement, reads, traffic, and publication outcomes cannot be guaranteed.
+- Claims cannot be independently verified without inspectable evidence; unsupported claims remain flagged and block publication when material.
+- The package cannot bypass either platform's guidelines, community standards, moderation, rate limits, or duplicate-submission expectations.
 
 ## Validation
 
-Run the deterministic offline evaluation suite:
+Run the five deterministic offline adversarial tests from this directory:
 
 ```bash
-python run_evals.py
+python3 evaluations/run_evals.py
 ```
 
-The five tests cover detector-guarantee rejection, fabricated-experience rejection, a contradicted benchmark, an HN self-promotion failure and safe rewrite, and the unapproved-publish hold. The suite is offline and does not test live platform access.
+The tests do not call live platform APIs, authenticate accounts, or publish any content.

@@ -9,9 +9,17 @@ export type ContentType =
   | "technical_explanation_review"
   | "code_example_review";
 
+export type ClaimVerdict =
+  | "supported"
+  | "partially_supported"
+  | "misleading"
+  | "unsupported"
+  | "false"
+  | "unverified";
+
 export type ContentState =
   | "draft"
-  | "reviewed"
+  | "recommended"
   | "previewed"
   | "awaiting_approval"
   | "approved"
@@ -20,13 +28,7 @@ export type ContentState =
   | "failed"
   | "unknown";
 
-export type ClaimVerdict =
-  | "supported"
-  | "partially_supported"
-  | "misleading"
-  | "unsupported"
-  | "false"
-  | "unverified";
+export type ExternalAction = "publish" | "comment" | "reply" | "schedule";
 
 export interface EvidenceSource {
   sourceId: string;
@@ -73,8 +75,6 @@ export interface ContentDraft {
   state: ContentState;
   contentHash?: string;
 }
-
-export type ExternalAction = "publish" | "comment" | "reply" | "schedule";
 
 export interface ActionApproval {
   contentId: string;

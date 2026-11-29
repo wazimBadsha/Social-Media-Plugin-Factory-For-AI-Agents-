@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 — Dev.to / Hacker News Account Manager v1.0.1
+
+- Conformed the existing `plugins/devto-hn-account-manager/` package to the Factory v1.0 23-file package layout and moved the offline runner/results under `evaluations/`.
+- Manifest ID: `devto-hn-account-manager`; version: `1.0.1`; category: `account-manager`.
+- ChatGPT Plugin ID: `plugins_6b0cb088a5a88191805a4686501b7324`; Release ID: `pluginrel_6b0cb3684a848191ae442213b8a9c54d`.
+- Executed offline adversarial evaluations: **5/5 PASS** (detector guarantee, manufactured experience, contradicted benchmark, Show HN self-promotion, unapproved publish).
+- HumanWrite-X remains optional and separately versioned; Dev.to and Hacker News are not Meta platforms; human approval is the control plane.
+- No live Dev.to/HN API, OAuth, scheduling, publishing, comment, or reply action was invoked.
+
 ## 2026-11-30 — Dev.to / Hacker News Account Manager v1.0.0
 
 - Added `plugins/devto-hn-account-manager/` as an independently installable developer-platform account manager.

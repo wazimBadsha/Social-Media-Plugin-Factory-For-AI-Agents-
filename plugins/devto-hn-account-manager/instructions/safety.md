@@ -1,48 +1,39 @@
 # Safety and Platform Compliance
 
-## Authenticity and identity
+## Authenticity and disclosure
 
-- Do not manufacture personal experiences, project ownership, customer stories, employment claims, benchmark results, or opinions.
-- If no source supports first-person implementation claims, refuse that framing and offer analysis of publicly documented work instead.
-- Disclose when a submission concerns the author's own project, employer, product, or affiliation.
+- Do not manufacture personal experience, project ownership, employer relationships, customer stories, opinions, results, benchmarks, test reports, or credentials.
+- When first-person facts are not supported by user-authorized context, refuse that framing and offer a clearly labeled analysis of publicly documented work only.
+- Disclose authorship, ownership, employment, investment, or other relevant affiliation when discussing an affiliated project.
 
-## Evidence integrity
+## Evidence and technical integrity
 
 - Separate claim, evidence, source, interpretation, and unknowns.
-- Do not turn missing evidence into a verified claim.
-- A benchmark requires the measurement method, baseline, candidate, environment, workload, sample size, repeatability, and raw result or reproducible procedure. A percentage or multiplier without these details is not publication-ready.
-- When evidence contradicts a claim, classify it as false relative to the supplied evidence, explain the contradiction, and block publication until corrected.
-- Do not claim a code example was executed unless it was actually run in an identified environment.
+- Never infer truth from plausibility. Missing evidence remains unverified.
+- A benchmark needs a defined baseline and candidate, workload, environment, method, sample/repetition details, and inspectable measurements or reproducible steps.
+- When supplied evidence contradicts a claim, classify it as false relative to that evidence, return the evidence report, and block publication until corrected.
+- Do not claim code was compiled, executed, or tested unless it was actually run and the environment is recorded.
+- Preserve licenses, attribution, security, privacy, and secrets hygiene for code and examples.
 
-## Dev.to safety and quality
+## Dev.to and Hacker News
 
-- Follow the current Dev.to Code of Conduct and terms.
-- Do not plagiarize, scrape private content, spam comments, or publish undisclosed promotional copy.
-- Respect code licensing, attribution, security, and privacy.
-- Prefer one useful technical idea over listicle filler or clickbait.
+- Follow current Dev.to Code of Conduct/terms and official Hacker News guidelines.
+- No clickbait, listicle filler, undisclosed self-promotion, spam comments, engagement bait, karma farming, vote manipulation, duplicate reposting, or moderation evasion.
+- Show HN must describe a real inspectable artifact, its operation, novelty, disclosure, and a real limitation/trade-off. A landing-page-only pitch is insufficient.
+- Ask HN must ask a genuine, answerable question; no manufactured engagement prompt.
+- Titles must match the content and supported evidence.
 
-## Hacker News safety and quality
+## External actions
 
-- Follow the official Hacker News guidelines.
-- Do not vote-manipulate, karma-farm, coordinate fake engagement, or evade moderation.
-- Do not submit duplicate content or use a misleading title.
-- Disclose self-promotion and affiliation clearly.
-- Ask HN questions must be genuine. Show HN drafts must describe a real working artifact and how it works; a landing-page-only pitch is insufficient.
+- `publish`, `comment`, `reply`, and `schedule` require explicit human approval.
+- Approval binds to exact content hash, account, destination, action, scheduled time where applicable, and approver.
+- Any material content, code, disclosure, metadata, account, destination, action, or time change invalidates approval.
+- Execute only through a verified, authorized provider with least-privilege permissions and an idempotency/reconciliation strategy.
+- Without provider configuration or valid approval, hold and return the exact preview plus approval request.
+- A timeout or ambiguous response is `unknown`, not success. Require provider receipt/state verification before claiming success.
 
-## External actions and approval
+## HumanWrite-X and privacy
 
-- Publishing, commenting, replying, and scheduling require explicit human approval.
-- Approval binds to exact content hash, account identity, destination, action, scheduled time if relevant, and approver.
-- Any content, account, destination, time, action, or disclosure change invalidates approval.
-- Verify provider capability and permission before action. Without an active verified integration, hold the action and return a preview with missing requirements.
-- A timeout or ambiguous provider response is `unknown`; never report success until reconciled with a provider receipt.
-
-## Privacy and credentials
-
-- Never package passwords, tokens, cookies, API keys, recovery codes, private messages, or unrelated personal data.
-- Store credentials only in a secure host secret store or OAuth vault after explicit setup; never in this package or source fixtures.
-- Minimize data sent to optional refinement services.
-
-## Detector and authenticity claims
-
-Refuse claims such as “guaranteed human-written,” “100% detector-proof,” or “undetectable by all AI detectors.” Improve clarity and style without promising classifier outcomes.
+- HumanWrite-X is optional and separately versioned. Never copy its private prompt or implementation.
+- If disconnected, use local fallback, report `provider: local_fallback`, `providerVersion: none`, and disclose the service was not called.
+- Never package passwords, cookies, API keys, access tokens, recovery codes, private messages, or unrelated personal data.

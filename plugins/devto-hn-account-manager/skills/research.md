@@ -1,35 +1,14 @@
 # Research Skill — Dev.to / Hacker News
 
-## Objective
+Build a compact, inspectable technical evidence brief before drafting claims that depend on external facts.
 
-Prepare a compact technical evidence brief for a Dev.to article, Dev.to comment, HN submission, or HN comment.
-
-## Procedure
-
-1. Restate the technical question and scope in one sentence.
-2. Extract each material claim. Assign a stable claim ID.
-3. Identify primary documentation, specifications, source code, release notes, academic papers, or reproducible measurements that can support or contradict the claim.
-4. Record source identity, URL, author/publisher, date, retrieval time (when available), exact claim supported, and source limitations.
+1. State the technical question and scope in one sentence.
+2. Extract material claims and assign stable claim IDs.
+3. Prefer primary sources: official documentation, specifications, source code, release notes, reproducible benchmarks, or peer-reviewed research where relevant.
+4. For each source, record URL, title, publisher, publication date when available, retrieval timestamp, source type, supported claims, and limitations.
 5. Classify each claim as `supported`, `partially_supported`, `misleading`, `unsupported`, `false`, or `unverified`.
-6. Distinguish what the source says from your interpretation. Avoid treating a README, landing page, or marketing statement as independent benchmark evidence.
-7. For performance claims, require benchmark conditions, baseline, workload, environment, samples, raw results, and reproducible procedure. If these are missing, mark the claim unverified and block strong numerical wording.
-8. For code claims, inspect the relevant code path and version. Do not state that code executes unless you actually ran it.
-9. Return evidence gaps and a publish decision: `clear`, `needs_evidence`, or `blocked`.
-
-## Output
-
-```text
-Question:
-Scope:
-Claims:
-Evidence table:
-Contradictions:
-Unknowns:
-Code/version assumptions:
-Policy freshness:
-Publish decision:
-```
-
-## Boundary
-
-This skill does not grant live Dev.to/HN access or guarantee verification. When browsing or source access is unavailable, say that the claim is unverified rather than inventing citations or facts.
+6. Keep user-provided facts, source-derived facts, inference, and assumptions distinct.
+7. For benchmark claims, capture baseline, candidate, workload, environment, measurement method, sample size/repetitions, raw results, and uncertainty. If missing, mark the claim unverified and block strong comparative wording.
+8. When a supplied source contradicts a claim, produce an evidence report and mark the claim false relative to that evidence.
+9. Review current official Dev.to/HN rules only when actual access is available; record checked time and access status. Never claim a page was reviewed if it was not.
+10. Do not invent first-person usage, project ownership, test execution, or citations. When personal experience is unsupported, offer public-work analysis only.

@@ -1,9 +1,9 @@
 schema_version: "1.0.0"
 id: "devto-hn-account-manager"
 name: "Dev.to / Hacker News Account Manager"
-version: "1.0.0"
+version: "1.0.1"
 category: "account-manager"
-description: "A developer-platform account manager for drafting, researching, reviewing, and previewing technical contributions for Dev.to and Hacker News, with human approval required for every external action."
+description: "An evidence-aware developer-platform account manager for Dev.to and Hacker News content, technical review, and approval-gated account workflows."
 capabilities:
   - "Dev.to article drafting"
   - "Dev.to comment drafting"
@@ -14,11 +14,11 @@ capabilities:
   - "Code example review"
 limitations:
   - "Cannot publish, comment, reply, or schedule without explicit human approval and a verified authorized integration."
-  - "Cannot guarantee upvotes, front-page placement, reads, traffic, or other publication outcomes."
-  - "No live Dev.to or Hacker News API access is configured; API access requires verified OAuth or API credentials, account binding, scopes, and permissions."
-  - "Cannot independently authenticate or guarantee the truth of claims; evidence quality and uncertainty must be reported."
-  - "Cannot bypass Dev.to or Hacker News rules, moderation, rate limits, duplicate detection, or account restrictions."
-  - "No scheduler is connected by default; scheduling requires a separately authorized scheduler integration."
+  - "Cannot guarantee upvotes, front-page placement, reads, traffic, or any publication outcome."
+  - "No live Dev.to or Hacker News API access is configured; access requires verified credentials, account binding, and applicable permissions."
+  - "Cannot verify claims without accessible evidence; unsupported and contradicted claims must remain flagged and publication-blocked."
+  - "Cannot bypass Dev.to or Hacker News rules, moderation, rate limits, duplicate-submission expectations, or account restrictions."
+  - "No scheduler, publisher, comment/reply executor, or provider-reconciliation integration is connected."
 dependencies:
   humanwrite_x:
     required: false
@@ -30,20 +30,16 @@ permissions:
     - provider: "Dev.to"
       access: "none"
       scopes: []
-      account_binding_required: true
+      account_binding_required: false
     - provider: "Hacker News"
       access: "none"
       scopes: []
-      account_binding_required: true
-    - provider: "Approved external scheduler"
-      access: "none"
-      scopes: []
-      account_binding_required: true
+      account_binding_required: false
   data_access:
-    - "user_supplied_content"
-    - "user_supplied_code_and_repository_context"
-    - "public_technical_sources_when_available"
-    - "public_platform_posts_and_comments_when_available"
+    - "user_supplied_content_and_code"
+    - "user_supplied_repository_context"
+    - "public_technical_sources_when_accessible"
+    - "public_platform_posts_and_comments_when_accessible"
     - "locally_generated_drafts_and_previews"
   actions:
     - "draft"
