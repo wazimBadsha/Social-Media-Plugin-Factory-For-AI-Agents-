@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/devto-hn-account-manager/approval.schema.json",
+  "title": "Dev.to / Hacker News External Action Approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contentId", "contentHash", "accountId", "destination", "action", "approved"],
+  "properties": {
+    "contentId": {"type": "string", "minLength": 1},
+    "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "accountId": {"type": "string", "minLength": 1},
+    "destination": {"type": "string", "minLength": 1},
+    "action": {"enum": ["publish", "comment", "reply", "schedule"]},
+    "scheduledAt": {"type": "string", "format": "date-time"},
+    "approved": {"type": "boolean"},
+    "approvedBy": {"type": "string", "minLength": 1},
+    "approvedAt": {"type": "string", "format": "date-time"},
+    "revokedAt": {"type": "string", "format": "date-time"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"approved": {"const": true}}, "required": ["approved"]},
+      "then": {"required": ["approvedBy", "approvedAt"]}
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "A technical-content account manager for Dev.to and Hacker News. It researches and drafts developer-focused articles, comments, Show HN and Ask HN submissions, and reviews technical explanations and code examples. External actions remain behind explicit human approval and verified integrations.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "File Search"
+        ],
+        "category": "Developer tools",
+        "defaultPrompt": [
+          "Draft a Dev.to article around one concrete technical idea, including code, a trade-off, and a failure mode.",
+          "Prepare a transparent Show HN or Ask HN draft that follows Hacker News submission expectations.",
+          "Review this technical explanation or code example for correctness, assumptions, edge cases, and evidence gaps.",
+          "Preview a proposed external action and identify the exact human approval and integration requirements."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Dev.to / Hacker News Account Manager v1.0",
+        "longDescription": "Supports Dev.to article and comment drafts; Hacker News Show HN, Ask HN and comment drafts; technical explanation review; and code example review. Target platforms are Dev.to and Hacker News. HumanWrite-X is optional and separately versioned. No live publishing or scheduling integration is assumed.",
+        "platforms": [
+          "Dev.to",
+          "Hacker News"
+        ],
+        "shortDescription": "Create and review developer-platform content",
+        "skillPath": "devto-hn-account-manager/SKILL.md"
+      }
+    }
+  },
+  "name": "devto-hn-account-manager",
+  "version": "1.0.0"
+}

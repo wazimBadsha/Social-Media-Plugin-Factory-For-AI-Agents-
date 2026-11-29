@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/devto-hn-account-manager/source.schema.json",
+  "title": "Dev.to / Hacker News Source and Evidence Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sourceId", "title", "capturedAt", "claims", "evidence", "status"],
+  "properties": {
+    "sourceId": {"type": "string", "minLength": 1},
+    "platform": {"enum": ["devto", "hacker_news"]},
+    "url": {"type": "string", "format": "uri"},
+    "title": {"type": "string", "minLength": 1},
+    "capturedAt": {"type": "string", "format": "date-time"},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claimId", "text", "verdict", "evidenceSourceIds", "rationale", "publicationBlocked"],
+        "properties": {
+          "claimId": {"type": "string"},
+          "text": {"type": "string"},
+          "verdict": {"enum": ["supported", "partially_supported", "misleading", "unsupported", "false", "unverified"]},
+          "evidenceSourceIds": {"type": "array", "items": {"type": "string"}},
+          "rationale": {"type": "string"},
+          "publicationBlocked": {"type": "boolean"}
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceId", "title", "sourceType", "limitations"],
+        "properties": {
+          "sourceId": {"type": "string"},
+          "title": {"type": "string"},
+          "url": {"type": "string", "format": "uri"},
+          "publisher": {"type": "string"},
+          "publishedAt": {"type": "string"},
+          "retrievedAt": {"type": "string"},
+          "sourceType": {"enum": ["official_docs", "source_code", "research", "benchmark", "user_supplied", "other"]},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "status": {"enum": ["captured", "in_review", "verified", "rejected"]}
+  }
+}
