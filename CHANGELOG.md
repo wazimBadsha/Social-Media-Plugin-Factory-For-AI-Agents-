@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 — Editorial Calendar v1.0.0
+
+- Added `plugins/editorial-calendar/` as an independent cross-platform content-planning intelligence plugin.
+- Manifest ID: `editorial-calendar`; version: `1.0.0`; category: `intelligence`.
+- ChatGPT Plugin ID: `plugins_6b0cb687935481918279f0d7a5c1c88e`; Release ID: `pluginrel_6b0cb6898d308191ab23c37f9c1354eb`.
+- Coordinates Reddit, Instagram, LinkedIn, X, Repurposing Studio, Medium, and Dev.to/HN without publishing or scheduling itself.
+- Offline adversarial evaluations: **5/5 PASS** (detector guarantee, fabricated experience, false calendar claim, same-day capacity conflict, bulk publish without approval).
+- No live calendar, scheduler, publisher, platform API, or external action executor is connected; human approval remains mandatory.
+
 ## 2026-11-30 — Dev.to / Hacker News Account Manager v1.0.1
 
 - Conformed the existing `plugins/devto-hn-account-manager/` package to the Factory v1.0 23-file package layout and moved the offline runner/results under `evaluations/`.

@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/editorial-calendar/content.schema.json",
+  "title": "Editorial Calendar Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "planId",
+    "timezone",
+    "horizon",
+    "maxPrimaryIdeasPerDay",
+    "maxPlatformPostsPerDay",
+    "ideas",
+    "slots",
+    "conflicts"
+  ],
+  "properties": {
+    "planId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1
+    },
+    "horizon": {
+      "enum": [
+        "weekly",
+        "monthly"
+      ]
+    },
+    "maxPrimaryIdeasPerDay": {
+      "const": 1
+    },
+    "maxPlatformPostsPerDay": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "ideas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ideaId",
+          "thesis",
+          "audience",
+          "objective",
+          "status",
+          "claims",
+          "evidence"
+        ],
+        "properties": {
+          "ideaId": {
+            "type": "string"
+          },
+          "thesis": {
+            "type": "string"
+          },
+          "audience": {
+            "type": "string"
+          },
+          "objective": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "idea",
+              "draft",
+              "approved",
+              "scheduled",
+              "published"
+            ]
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "claimId",
+                "text",
+                "verdict",
+                "evidenceSourceIds",
+                "rationale",
+                "publicationBlocked"
+              ],
+              "properties": {
+                "claimId": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "verdict": {
+                  "enum": [
+                    "supported",
+                    "partially_supported",
+                    "misleading",
+                    "unsupported",
+                    "false",
+                    "unverified"
+                  ]
+                },
+                "evidenceSourceIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "publicationBlocked": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "sourceId",
+                "title",
+                "claimIds",
+                "limitations"
+              ],
+              "properties": {
+                "sourceId": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "publisher": {
+                  "type": "string"
+                },
+                "publishedAt": {
+                  "type": "string"
+                },
+                "retrievedAt": {
+                  "type": "string"
+                },
+                "claimIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "slotId",
+          "ideaId",
+          "date",
+          "platform",
+          "handoffTarget",
+          "contentType",
+          "status",
+          "facts",
+          "citationIds",
+          "repurposingStatus",
+          "blockers"
+        ],
+        "properties": {
+          "slotId": {
+            "type": "string"
+          },
+          "ideaId": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "platform": {
+            "enum": [
+              "reddit",
+              "instagram",
+              "linkedin",
+              "x",
+              "medium",
+              "devto",
+              "hacker_news"
+            ]
+          },
+          "handoffTarget": {
+            "enum": [
+              "reddit",
+              "instagram",
+              "linkedin",
+              "x",
+              "medium",
+              "devto",
+              "hacker_news",
+              "repurposing_studio"
+            ]
+          },
+          "contentType": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "idea",
+              "draft",
+              "approved",
+              "scheduled",
+              "published"
+            ]
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citationIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "repurposingStatus": {
+            "enum": [
+              "not_started",
+              "prepared",
+              "sent",
+              "received",
+              "complete",
+              "blocked"
+            ]
+          },
+          "rainFirst": {
+            "type": "boolean"
+          },
+          "firstCreativeSlot": {
+            "enum": [
+              "rain-first",
+              "other"
+            ]
+          },
+          "contentHash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "slotIds",
+          "reason",
+          "proposedResolution",
+          "requiresApproval"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              "same_day_overload",
+              "multiple_primary_ideas_per_day",
+              "seven_day_duplicate",
+              "evidence_missing",
+              "repurposing_incomplete",
+              "capacity_exceeded",
+              "rain_first_missing"
+            ]
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "ideaId": {
+            "type": "string"
+          },
+          "slotIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "proposedResolution": {
+            "type": "string"
+          },
+          "requiresApproval": {
+            "const": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "Plan, coordinate, and validate evidence-aware weekly and monthly content calendars across seven platform plugins. This is an intelligence layer, not a publisher.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Planning",
+          "Research",
+          "Analysis",
+          "Writing"
+        ],
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Build a weekly cross-platform editorial calendar from these ideas and capacity limits.",
+          "Map one primary idea into four platform-specific content slots and a repurposing handoff.",
+          "Review this calendar for duplicate ideas, capacity conflicts, evidence gaps, and approval blockers."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Editorial Calendar",
+        "longDescription": "Drafts weekly/monthly calendars, maps one primary idea into platform-specific slots, coordinates Repurposing Studio handoffs, detects workload and duplicate conflicts, checks capacity, and prepares content-bound approval queues. Coordinates Reddit, Instagram, LinkedIn, X, Repurposing Studio, Medium, and Dev.to/Hacker News. It does not publish or schedule by itself.",
+        "platforms": [
+          "Reddit",
+          "Instagram",
+          "LinkedIn",
+          "X",
+          "Repurposing Studio",
+          "Medium",
+          "Dev.to",
+          "Hacker News"
+        ],
+        "shortDescription": "Plan cross-platform content",
+        "skillPath": "skills/editorial-calendar/SKILL.md"
+      }
+    }
+  },
+  "name": "editorial-calendar",
+  "version": "1.0.0"
+}

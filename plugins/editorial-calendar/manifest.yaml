@@ -1,0 +1,58 @@
+schema_version: "1.0.0"
+id: "editorial-calendar"
+name: "Editorial Calendar"
+version: "1.0.0"
+category: "intelligence"
+description: "Plans and coordinates evidence-aware content calendars across seven installed platform-specific plugins without publishing or controlling social accounts."
+capabilities:
+  - "draft_weekly_content_calendars"
+  - "draft_monthly_content_calendars"
+  - "plan_one_primary_idea_into_four_platform_slots"
+  - "prepare_cross_platform_repurposing_studio_handoffs"
+  - "detect_same_idea_and_same_day_overload_conflicts"
+  - "check_content_capacity_and_propose_spread"
+  - "prepare_content_bound_approval_queues"
+  - "track_idea_backlog_and_item_status"
+limitations:
+  - "Does not publish, comment, reply, send DMs, repost, or schedule content by itself."
+  - "Cannot guarantee reach, reads, impressions, engagement, upvotes, or other publication outcomes."
+  - "No live calendar, scheduling, or platform API access exists without a verified authorized integration."
+  - "Cannot independently verify claims without accessible evidence and must keep unsupported claims blocked."
+  - "Cannot bypass platform rules, moderation, disclosure requirements, or account restrictions."
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: ">=1.0.0"
+    interface_version: "1.0.0"
+  other: []
+permissions:
+  providers: []
+  data_access:
+    - "user_supplied_ideas_and_editorial_constraints"
+    - "user_supplied_calendar_and_capacity_context"
+    - "user_supplied_facts_and_citations"
+    - "locally_generated_calendar_plans_and_previews"
+    - "public_sources_when_accessible"
+  actions:
+    - "plan"
+    - "draft"
+    - "research"
+    - "analysis"
+    - "preview"
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+    - "publish"
+    - "comment"
+    - "reply"
+    - "dm"
+    - "schedule"
+    - "repost"
+  approval_binding:
+    - "content_hash"
+    - "account_id"
+    - "destination"
+    - "action"
+    - "scheduled_at"
+    - "approved_by"
