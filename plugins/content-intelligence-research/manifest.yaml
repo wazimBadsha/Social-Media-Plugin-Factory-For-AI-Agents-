@@ -1,0 +1,54 @@
+schema_version: "1.0.0"
+id: "content-intelligence-research"
+name: "Content Intelligence & Research"
+version: "1.0.0"
+category: "intelligence"
+description: "Researches claims, inspects accessible sources, and creates evidence-linked SourceRecords and research briefs for downstream content workflows."
+capabilities:
+  - "Research a topic and return evidence-linked findings"
+  - "Create a SourceRecord for every factual claim used in a research brief"
+  - "Verify claims as true, false, or unverified relative to inspected evidence"
+  - "Target two to three credible inspected sources per material claim when available"
+  - "Return explicit evidence-gap reports when sources are missing or inaccessible"
+  - "Prepare research briefs for Repurposing Studio and Editorial Calendar"
+limitations:
+  - "Cannot invent sources, URLs, publication dates, quotations, or source contents."
+  - "Cannot guarantee that a source is correct or that an interpretation is universally true."
+  - "No live web access is included without a verified research integration."
+  - "Cannot verify private, paywalled, inaccessible, or unprovided sources."
+  - "Cannot bypass platform rules, access controls, paywalls, or publication restrictions."
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: ">=1.0.0"
+    interface_version: "1.0.0"
+  other: []
+permissions:
+  providers: []
+  data_access:
+    - "user_supplied_topics_and_claims"
+    - "user_supplied_sources_and_documents"
+    - "public_sources_only_when_accessible_through_a_verified_host_research_tool"
+    - "approved_experience_references_only_when_supplied_by_brand_identity_authority"
+  actions:
+    - "research"
+    - "verify"
+    - "analysis"
+    - "draft_research_brief"
+    - "preview"
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+    - "publish"
+    - "comment"
+    - "reply"
+    - "dm"
+    - "schedule"
+  approval_binding:
+    - "content_hash"
+    - "account_id"
+    - "destination"
+    - "action"
+    - "scheduled_at"
+    - "approved_by"

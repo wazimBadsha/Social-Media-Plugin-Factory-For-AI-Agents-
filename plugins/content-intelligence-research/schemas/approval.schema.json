@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/content-intelligence-research/approval.schema.json",
+  "title": "Downstream External Action Approval Reference",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contentHash", "accountId", "destination", "action"],
+  "properties": {
+    "contentHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "accountId": {"type": "string", "minLength": 1},
+    "destination": {"type": "string", "minLength": 1},
+    "action": {"enum": ["publish", "comment", "reply", "dm", "schedule"]},
+    "scheduledAt": {"type": "string", "format": "date-time"},
+    "approvedBy": {"type": "string"},
+    "approvedAt": {"type": "string", "format": "date-time"}
+  }
+}

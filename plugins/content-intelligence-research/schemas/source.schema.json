@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/content-intelligence-research/source.schema.json",
+  "title": "Content Intelligence SourceRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sourceRecordId", "url", "title", "publisher", "publicationDate", "retrievedAt", "sourceType", "accessMethod", "scope", "supportsClaimIds", "contradictsClaimIds", "inspectedExcerptOrFinding", "limitations", "status"],
+  "properties": {
+    "sourceRecordId": {"type": "string", "minLength": 1},
+    "url": {"type": "string", "format": "uri"},
+    "title": {"type": "string", "minLength": 1},
+    "publisher": {"type": "string", "minLength": 1},
+    "author": {"type": "string"},
+    "publicationDate": {"type": "string", "format": "date"},
+    "retrievedAt": {"type": "string", "format": "date-time"},
+    "sourceType": {"enum": ["primary", "peer_reviewed", "official_documentation", "dataset", "source_code", "reputable_reporting", "user_supplied", "other"]},
+    "accessMethod": {"enum": ["direct_public", "user_supplied", "verified_research_integration"]},
+    "scope": {"type": "object", "required": ["taskOrMetric", "conditions"], "properties": {"population": {"type": "string"}, "geography": {"type": "string"}, "timeframe": {"type": "string"}, "taskOrMetric": {"type": "string", "minLength": 1}, "conditions": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "supportsClaimIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "contradictsClaimIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "inspectedExcerptOrFinding": {"type": "string", "minLength": 1},
+    "methodology": {"type": "string"},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "independenceGroup": {"type": "string"},
+    "status": {"enum": ["inspected", "incomplete", "inaccessible", "contradictory"]}
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "Researches and verifies claims against inspected evidence, creates SourceRecords, and returns evidence-gap reports and downstream research briefs.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Research",
+          "Fact checking",
+          "Evidence management"
+        ],
+        "category": "Data & Analytics",
+        "defaultPrompt": [
+          "Research this topic and return claim-linked SourceRecords with evidence gaps.",
+          "Verify these claims as true, false, or unverified using only inspected sources.",
+          "Prepare an evidence-led brief for Editorial Calendar or Repurposing Studio."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Content Intelligence & Research",
+        "longDescription": "An intelligence-only research authority for the social content ecosystem. It inspects accessible sources, classifies claims as true, false, or unverified relative to those sources, creates traceable SourceRecords, reports evidence gaps, and prepares briefs for downstream content tools. It does not publish or schedule content.",
+        "platforms": [
+          "Reddit",
+          "Instagram",
+          "LinkedIn",
+          "X",
+          "Medium",
+          "Dev.to",
+          "Hacker News",
+          "Repurposing Studio",
+          "Editorial Calendar",
+          "Brand Identity & Voice"
+        ],
+        "shortDescription": "Evidence-first claim research"
+      }
+    }
+  },
+  "name": "content-intelligence-research",
+  "version": "1.0.0"
+}

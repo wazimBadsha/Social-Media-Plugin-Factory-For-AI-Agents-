@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/content-intelligence-research/content.schema.json",
+  "title": "Research Brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["briefId", "question", "scope", "generatedAt", "claims", "sourceRecords", "evidenceGaps", "facts", "opinions", "inferences", "predictions", "downstreamNotes"],
+  "properties": {
+    "briefId": {"type": "string", "minLength": 1},
+    "question": {"type": "string", "minLength": 1},
+    "scope": {"type": "string", "minLength": 1},
+    "generatedAt": {"type": "string", "format": "date-time"},
+    "claims": {"type": "array", "items": {"type": "object", "required": ["claimId", "statement", "kind", "verdict", "rationale", "sourceRecordIds", "scopePreserved", "publicationBlocked"], "properties": {"claimId": {"type": "string"}, "statement": {"type": "string"}, "kind": {"enum": ["fact", "opinion", "inference", "prediction"]}, "verdict": {"enum": ["true", "false", "unverified"]}, "rationale": {"type": "string"}, "sourceRecordIds": {"type": "array", "items": {"type": "string"}}, "evidenceGap": {"type": "array", "items": {"type": "string"}}, "scopePreserved": {"type": "boolean"}, "publicationBlocked": {"type": "boolean"}}, "additionalProperties": false}},
+    "sourceRecords": {"type": "array", "items": {"$ref": "source.schema.json"}},
+    "evidenceGaps": {"type": "array", "items": {"type": "string"}},
+    "facts": {"type": "array", "items": {"type": "string"}},
+    "opinions": {"type": "array", "items": {"type": "string"}},
+    "inferences": {"type": "array", "items": {"type": "string"}},
+    "predictions": {"type": "array", "items": {"type": "string"}},
+    "downstreamNotes": {"type": "array", "items": {"type": "string"}}
+  }
+}
