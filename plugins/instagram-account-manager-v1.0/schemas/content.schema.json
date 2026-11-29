@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Instagram Content Draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "platform", "contentType", "hashtags", "sources", "claims", "status", "riskScore"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "platform": {"const": "instagram"},
+    "contentType": {"enum": ["reel", "caption", "hashtag_set", "story", "carousel", "comment_draft", "dm_draft", "posting_checklist"]},
+    "title": {"type": "string"},
+    "caption": {"type": "string"},
+    "body": {"type": "string"},
+    "hashtags": {"type": "array", "items": {"type": "string", "pattern": "^#[A-Za-z0-9_]+$"}},
+    "reelSegments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "startSeconds", "endSeconds", "visual", "logoAllowed", "faceAllowed", "introAllowed"],
+        "properties": {
+          "stage": {"enum": ["hook", "tension", "identity_bridge", "core_loop_save_trigger", "loop_cut"]},
+          "startSeconds": {"type": "number", "minimum": 0},
+          "endSeconds": {"type": "number", "exclusiveMinimum": 0},
+          "visual": {"type": "string"},
+          "voiceover": {"type": "string"},
+          "subtitle": {"type": "string"},
+          "logoAllowed": {"type": "boolean"},
+          "faceAllowed": {"type": "boolean"},
+          "introAllowed": {"type": "boolean"},
+          "saveTrigger": {"type": "string"}
+        }
+      }
+    },
+    "sources": {"type": "array", "items": {"$ref": "source.schema.json"}},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claimId", "text", "status", "evidenceIds", "notes"],
+        "properties": {
+          "claimId": {"type": "string"},
+          "text": {"type": "string"},
+          "status": {"enum": ["supported", "partially_supported", "false", "unsupported", "unverified"]},
+          "evidenceIds": {"type": "array", "items": {"type": "string"}},
+          "notes": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "status": {"enum": ["draft", "verified", "approved", "published"]},
+    "riskScore": {"type": "integer", "minimum": 0, "maximum": 100},
+    "rainFirstStatus": {"enum": ["pass", "fail", "not_applicable"]}
+  }
+}

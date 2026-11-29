@@ -1,0 +1,82 @@
+schema_version: "1.0.0"
+id: instagram-account-manager
+name: Instagram Account Manager
+version: 1.0.0
+category: account-manager
+description: Instagram content intelligence for Rain-First Reels, captions, hashtags, Stories, Carousels, comment and DM drafts, creative review, and approval-ready publishing checklists.
+platforms:
+  - instagram
+capabilities:
+  - Rain-First Reel script drafting
+  - caption drafting
+  - hashtag set drafting
+  - Story drafting
+  - Carousel drafting
+  - comment drafting (never sending)
+  - DM drafting (never sending)
+  - hook and Save Trigger review
+  - Instagram posting checklist
+limitations:
+  - Cannot publish, schedule, comment, reply, or send DMs without explicit human approval and a verified integration.
+  - Cannot guarantee reach, retention, engagement, or virality.
+  - No live Instagram API access is configured. API access requires an eligible Business or Creator account, a linked Facebook Page where required by Meta, approved permissions, and a verified integration.
+  - Cannot bypass Instagram or Meta rules, account restrictions, review systems, or content policies.
+  - The 83.6% Rain-First figure is a user-provided creative hypothesis/benchmark, not a universal or independently verified Instagram statistic.
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: ">=1.0.0"
+    interface_version: "1.0.0"
+    fallback: "Use the fallback rules in adapters/instagram.md; report provider=local_fallback and providerVersion=none."
+  other: []
+  other_plugins: []
+permissions:
+  providers:
+    - provider: instagram
+      access: none
+      scopes: []
+      account_binding_required: true
+    - provider: meta_business
+      access: none
+      scopes: []
+      account_binding_required: true
+  data_access:
+    - User-supplied drafts, assets, brand profile, and source evidence.
+    - Public Instagram content and policy sources only when explicitly accessible.
+  actions:
+    - draft
+    - research
+    - analysis
+    - preview
+    - publish (disabled until integration and approval)
+    - comment (draft only; sending disabled)
+    - reply (draft only; sending disabled)
+    - dm (draft only; sending disabled)
+    - schedule (disabled until approved scheduler and approval)
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+    - publish
+    - comment
+    - reply
+    - dm
+    - schedule
+  approval_binding:
+    - content_hash
+    - account_id
+    - destination
+    - action
+    - scheduled_at
+    - approved_by
+  requires_human_approval_for:
+    - publish
+    - comment
+    - reply
+    - dm
+    - schedule
+  auto_allowed:
+    - draft
+    - research
+    - analysis
+    - preview
