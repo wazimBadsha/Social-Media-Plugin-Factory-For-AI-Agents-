@@ -1,0 +1,54 @@
+schema_version: 1.0.0
+id: podcast-audio
+name: Podcast & Audio
+version: 1.0.0
+category: professional-branding
+description: Podcast & Audio provides bounded intelligence and draft workflows for
+  Podcast, Audio clips, Show notes; it does not independently execute external actions.
+capabilities:
+- Episode outline drafting
+- Hook and intro drafting
+- Show notes drafting
+- 30–60 second clip scripts
+- Guest question drafting
+limitations:
+- Cannot publish or distribute audio.
+- No live audio production API is connected.
+- Cannot guarantee listeners or downloads.
+- Cannot invent guest statements, quotes or credentials.
+- No verified HumanWrite-X endpoint is configured; local fallback is disclosed.
+- No platform or external-action API permissions are assumed.
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: '>=1.0.0'
+    interface_version: 1.0.0
+  other: []
+permissions:
+  providers: []
+  data_access:
+  - user_supplied_content
+  - approved_experiences_from_brand_identity_voice_only
+  - source_records_from_content_intelligence_research_only
+  actions:
+  - draft
+  - research
+  - analysis
+  - preview
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+  - publish
+  - comment
+  - reply
+  - dm
+  - schedule
+  - send
+  approval_binding:
+  - content_hash
+  - account_id
+  - destination
+  - action
+  - scheduled_at
+  - approved_by
