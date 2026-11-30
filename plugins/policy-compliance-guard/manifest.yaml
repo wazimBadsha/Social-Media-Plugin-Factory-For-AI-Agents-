@@ -1,0 +1,54 @@
+schema_version: 1.0.0
+id: policy-compliance-guard
+name: Policy & Compliance Guard
+version: 1.0.0
+category: intelligence
+description: Policy & Compliance Guard provides bounded intelligence and draft workflows
+  for Cross-platform policy review; it does not independently execute external actions.
+capabilities:
+- Pre-publication policy checklist
+- Disclosure review
+- Risk score from 0–100 with reasons
+- Approval gate recommendation
+- Violation detection and fix suggestions
+limitations:
+- No live policy audit or authoritative dynamic-policy feed is connected.
+- Cannot guarantee platform approval or legal compliance.
+- Cannot provide legal advice.
+- Platform rules must be freshly checked from authoritative sources at task time.
+- No verified HumanWrite-X endpoint is configured; local fallback is disclosed.
+- No platform or external-action API permissions are assumed.
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: '>=1.0.0'
+    interface_version: 1.0.0
+  other: []
+permissions:
+  providers: []
+  data_access:
+  - user_supplied_content
+  - approved_experiences_from_brand_identity_voice_only
+  - source_records_from_content_intelligence_research_only
+  actions:
+  - draft
+  - research
+  - analysis
+  - preview
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+  - publish
+  - comment
+  - reply
+  - dm
+  - schedule
+  - send
+  approval_binding:
+  - content_hash
+  - account_id
+  - destination
+  - action
+  - scheduled_at
+  - approved_by

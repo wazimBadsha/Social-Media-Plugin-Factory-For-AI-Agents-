@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "Policy & Compliance Guard provides bounded intelligence and draft workflows for Cross-platform policy review; it does not independently execute external actions.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "File Search"
+        ],
+        "category": "Writing",
+        "defaultPrompt": [
+          "Use Policy & Compliance Guard to create a policy-aware draft.",
+          "Review this content using Policy & Compliance Guard rules and evidence constraints."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Policy & Compliance Guard",
+        "longDescription": "Policy & Compliance Guard provides bounded intelligence and draft workflows for Cross-platform policy review; it does not independently execute external actions. Platforms: Cross-platform policy review. Intelligence/tool layer only; external actions require exact human approval and verified integrations.",
+        "platforms": [
+          "Cross-platform policy review"
+        ],
+        "shortDescription": "Policy & Compliance Guard work"
+      }
+    }
+  },
+  "name": "policy-compliance-guard",
+  "version": "1.0.0"
+}
