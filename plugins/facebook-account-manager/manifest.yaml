@@ -1,0 +1,57 @@
+schema_version: 1.0.0
+id: facebook-account-manager
+name: Facebook Account Manager
+version: 1.0.0
+category: account-manager
+description: Facebook Account Manager provides bounded intelligence and draft workflows
+  for Facebook Pages, Facebook Reels, Facebook Stories; it does not independently
+  execute external actions.
+capabilities:
+- Post drafting
+- Reel script drafting with Rain-First
+- Story drafting
+- Page post drafting
+- Comment and DM reply drafting without sending
+- Community post review
+limitations:
+- Cannot publish, send, or schedule content.
+- No live Meta API; Business, Page link, verified integration, and approval are not
+  connected.
+- Cannot guarantee reach or engagement.
+- Cannot verify factual claims without SourceRecords.
+- No verified HumanWrite-X endpoint is configured; local fallback is disclosed.
+- No platform or external-action API permissions are assumed.
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: '>=1.0.0'
+    interface_version: 1.0.0
+  other: []
+permissions:
+  providers: []
+  data_access:
+  - user_supplied_content
+  - approved_experiences_from_brand_identity_voice_only
+  - source_records_from_content_intelligence_research_only
+  actions:
+  - draft
+  - research
+  - analysis
+  - preview
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+  - publish
+  - comment
+  - reply
+  - dm
+  - schedule
+  - send
+  approval_binding:
+  - content_hash
+  - account_id
+  - destination
+  - action
+  - scheduled_at
+  - approved_by
