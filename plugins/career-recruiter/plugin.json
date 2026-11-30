@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "Career & Recruiter provides bounded intelligence and draft workflows for Resume, LinkedIn, Recruiter communications; it does not independently execute external actions.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "File Search"
+        ],
+        "category": "Writing",
+        "defaultPrompt": [
+          "Use Career & Recruiter to create a policy-aware draft.",
+          "Review this content using Career & Recruiter rules and evidence constraints."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Career & Recruiter",
+        "longDescription": "Career & Recruiter provides bounded intelligence and draft workflows for Resume, LinkedIn, Recruiter communications; it does not independently execute external actions. Platforms: Resume, LinkedIn, Recruiter communications. Intelligence/tool layer only; external actions require exact human approval and verified integrations.",
+        "platforms": [
+          "Resume",
+          "LinkedIn",
+          "Recruiter communications"
+        ],
+        "shortDescription": "Career & Recruiter workflows"
+      }
+    }
+  },
+  "name": "career-recruiter",
+  "version": "1.0.0"
+}
