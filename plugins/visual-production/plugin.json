@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "Visual Production provides bounded intelligence and draft workflows for Reels, YouTube Shorts, TikTok, Carousels, Thumbnails; it does not independently execute external actions.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "File Search"
+        ],
+        "category": "Writing",
+        "defaultPrompt": [
+          "Use Visual Production to create a policy-aware draft.",
+          "Review this content using Visual Production rules and evidence constraints."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Visual Production",
+        "longDescription": "Visual Production provides bounded intelligence and draft workflows for Reels, YouTube Shorts, TikTok, Carousels, Thumbnails; it does not independently execute external actions. Platforms: Reels, YouTube Shorts, TikTok, Carousels, Thumbnails. Intelligence/tool layer only; external actions require exact human approval and verified integrations.",
+        "platforms": [
+          "Reels",
+          "YouTube Shorts",
+          "TikTok",
+          "Carousels",
+          "Thumbnails"
+        ],
+        "shortDescription": "Visual Production workflows"
+      }
+    }
+  },
+  "name": "visual-production",
+  "version": "1.0.0"
+}
