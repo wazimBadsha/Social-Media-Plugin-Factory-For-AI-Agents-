@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "Portfolio & GitHub provides bounded intelligence and draft workflows for GitHub, Developer portfolio; it does not independently execute external actions.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "File Search"
+        ],
+        "category": "Writing",
+        "defaultPrompt": [
+          "Use Portfolio & GitHub to create a policy-aware draft.",
+          "Review this content using Portfolio & GitHub rules and evidence constraints."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Portfolio & GitHub",
+        "longDescription": "Portfolio & GitHub provides bounded intelligence and draft workflows for GitHub, Developer portfolio; it does not independently execute external actions. Platforms: GitHub, Developer portfolio. Intelligence/tool layer only; external actions require exact human approval and verified integrations.",
+        "platforms": [
+          "GitHub",
+          "Developer portfolio"
+        ],
+        "shortDescription": "Portfolio & GitHub workflows"
+      }
+    }
+  },
+  "name": "portfolio-github",
+  "version": "1.0.0"
+}
