@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Facebook Account Manager Content Draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "platform",
+    "contentType",
+    "body",
+    "status",
+    "evidence",
+    "approvedExperienceRefs",
+    "warnings"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "contentType": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "preview",
+        "held",
+        "blocked",
+        "approved",
+        "scheduled",
+        "published"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sourceRecordId",
+          "url",
+          "publicationDate",
+          "scope"
+        ],
+        "properties": {
+          "sourceRecordId": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "publicationDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "scope": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "approvedExperienceRefs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "experienceId",
+          "evidenceIds",
+          "approvalId"
+        ],
+        "properties": {
+          "experienceId": {
+            "type": "string"
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "approvalId": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
