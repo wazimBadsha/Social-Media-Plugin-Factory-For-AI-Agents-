@@ -1,0 +1,55 @@
+schema_version: 1.0.0
+id: career-recruiter
+name: Career & Recruiter
+version: 1.0.0
+category: professional-branding
+description: Career & Recruiter provides bounded intelligence and draft workflows
+  for Resume, LinkedIn, Recruiter communications; it does not independently execute
+  external actions.
+capabilities:
+- Resume bullet drafting
+- Professional About drafting
+- Recruiter DM drafting without sending
+- Evidence-backed STAR interview stories
+- Job description analysis
+limitations:
+- Cannot send DMs or applications.
+- Cannot guarantee jobs, interviews or compensation.
+- Cannot invent employment, titles, credentials, team size or impact.
+- Personal experience must come from approvedExperiences and supporting evidence.
+- No verified HumanWrite-X endpoint is configured; local fallback is disclosed.
+- No platform or external-action API permissions are assumed.
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: '>=1.0.0'
+    interface_version: 1.0.0
+  other: []
+permissions:
+  providers: []
+  data_access:
+  - user_supplied_content
+  - approved_experiences_from_brand_identity_voice_only
+  - source_records_from_content_intelligence_research_only
+  actions:
+  - draft
+  - research
+  - analysis
+  - preview
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+  - publish
+  - comment
+  - reply
+  - dm
+  - schedule
+  - send
+  approval_binding:
+  - content_hash
+  - account_id
+  - destination
+  - action
+  - scheduled_at
+  - approved_by
