@@ -1,0 +1,54 @@
+schema_version: 1.0.0
+id: community-engagement
+name: Community Engagement
+version: 1.0.0
+category: intelligence
+description: Community Engagement provides bounded intelligence and draft workflows
+  for Reddit, LinkedIn, X, Instagram; it does not independently execute external actions.
+capabilities:
+- Comment reply drafting
+- DM reply drafting without sending
+- Community question drafting
+- Moderation checklist
+- Reply tone checks
+limitations:
+- Cannot send comments or DMs.
+- No live platform API or inbox access is connected.
+- Cannot guarantee positive responses or community outcomes.
+- Cannot bypass platform, group, or subreddit rules.
+- No verified HumanWrite-X endpoint is configured; local fallback is disclosed.
+- No platform or external-action API permissions are assumed.
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: '>=1.0.0'
+    interface_version: 1.0.0
+  other: []
+permissions:
+  providers: []
+  data_access:
+  - user_supplied_content
+  - approved_experiences_from_brand_identity_voice_only
+  - source_records_from_content_intelligence_research_only
+  actions:
+  - draft
+  - research
+  - analysis
+  - preview
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+  - publish
+  - comment
+  - reply
+  - dm
+  - schedule
+  - send
+  approval_binding:
+  - content_hash
+  - account_id
+  - destination
+  - action
+  - scheduled_at
+  - approved_by
