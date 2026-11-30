@@ -1,0 +1,55 @@
+schema_version: 1.0.0
+id: youtube-account-manager
+name: YouTube Account Manager
+version: 1.0.0
+category: account-manager
+description: YouTube Account Manager provides bounded intelligence and draft workflows
+  for YouTube; it does not independently execute external actions.
+capabilities:
+- Video idea drafting
+- Title and thumbnail brief drafting
+- Description and chapters drafting
+- Shorts script drafting with Rain-First 0–1.2s and no logo/no face
+- Comment drafting
+- Retention review
+limitations:
+- Cannot publish or schedule content.
+- No live YouTube API or account access is connected.
+- Cannot guarantee views, retention, subscribers, or revenue.
+- Cannot verify factual claims without inspected SourceRecords.
+- No verified HumanWrite-X endpoint is configured; local fallback is disclosed.
+- No platform or external-action API permissions are assumed.
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: '>=1.0.0'
+    interface_version: 1.0.0
+  other: []
+permissions:
+  providers: []
+  data_access:
+  - user_supplied_content
+  - approved_experiences_from_brand_identity_voice_only
+  - source_records_from_content_intelligence_research_only
+  actions:
+  - draft
+  - research
+  - analysis
+  - preview
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+  - publish
+  - comment
+  - reply
+  - dm
+  - schedule
+  - send
+  approval_binding:
+  - content_hash
+  - account_id
+  - destination
+  - action
+  - scheduled_at
+  - approved_by
