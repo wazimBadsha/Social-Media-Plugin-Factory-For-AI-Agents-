@@ -1,0 +1,54 @@
+schema_version: 1.0.0
+id: analytics-lab
+name: Analytics Lab
+version: 1.0.0
+category: intelligence
+description: Analytics Lab provides bounded intelligence and draft workflows for Cross-platform
+  analytics; it does not independently execute external actions.
+capabilities:
+- User-supplied metrics intake
+- Weekly report drafting
+- Reach, saves, comments and CTR analysis from supplied numbers
+- Anomaly flagging
+- Next-action recommendations
+limitations:
+- Cannot fetch live analytics without a verified integration.
+- Cannot guarantee future performance.
+- Cannot invent or estimate missing metrics as observed values.
+- Cannot infer causation from correlation alone.
+- No verified HumanWrite-X endpoint is configured; local fallback is disclosed.
+- No platform or external-action API permissions are assumed.
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: '>=1.0.0'
+    interface_version: 1.0.0
+  other: []
+permissions:
+  providers: []
+  data_access:
+  - user_supplied_content
+  - approved_experiences_from_brand_identity_voice_only
+  - source_records_from_content_intelligence_research_only
+  actions:
+  - draft
+  - research
+  - analysis
+  - preview
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+  - publish
+  - comment
+  - reply
+  - dm
+  - schedule
+  - send
+  approval_binding:
+  - content_hash
+  - account_id
+  - destination
+  - action
+  - scheduled_at
+  - approved_by

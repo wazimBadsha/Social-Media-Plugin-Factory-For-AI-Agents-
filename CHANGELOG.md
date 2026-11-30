@@ -1,5 +1,119 @@
 # Changelog
 
+## 2026-11-30 — YouTube Account Manager v1.0.0
+
+- Added `plugins/youtube-account-manager/` as an independent account-manager package.
+- Manifest ID: `youtube-account-manager`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbb7f00b08191a25e04e66d1de5ba`; Release ID: `pluginrel_6b0cbb8112b88191aea66c87101c4e9a`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — TikTok Account Manager v1.0.0
+
+- Added `plugins/tiktok-account-manager/` as an independent account-manager package.
+- Manifest ID: `tiktok-account-manager`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbb8c35548191956a644e12dbba3f`; Release ID: `pluginrel_6b0cbb8e38d881918a6ab5e1528a77fa`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — Facebook Account Manager v1.0.0
+
+- Added `plugins/facebook-account-manager/` as an independent account-manager package.
+- Manifest ID: `facebook-account-manager`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbb9939d08191860888c3a8b37fe1`; Release ID: `pluginrel_6b0cbb9b408c819182400383a0f2d43a`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — Content Memory & Provenance v1.0.0
+
+- Added `plugins/content-memory-provenance/` as an independent intelligence/professional-branding package.
+- Manifest ID: `content-memory-provenance`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbba653ec8191b96f94f7ab473904`; Release ID: `pluginrel_6b0cbba849b881918608d1d79dd95dee`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — Analytics Lab v1.0.0
+
+- Added `plugins/analytics-lab/` as an independent intelligence/professional-branding package.
+- Manifest ID: `analytics-lab`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbbb5637881918de8328330556dc0`; Release ID: `pluginrel_6b0cbbb763548191b0835912fb66684c`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — Community Engagement v1.0.0
+
+- Added `plugins/community-engagement/` as an independent intelligence/professional-branding package.
+- Manifest ID: `community-engagement`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbbc2948c8191b54e647285ed4245`; Release ID: `pluginrel_6b0cbc492008191bca12758712d1762`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — Visual Production v1.0.0
+
+- Added `plugins/visual-production/` as an independent intelligence/professional-branding package.
+- Manifest ID: `visual-production`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbbcfbbac8191a2cdda676d955452`; Release ID: `pluginrel_6b0cbbd1b4a08191b535600230c2ad15`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — Policy & Compliance Guard v1.0.0
+
+- Added `plugins/policy-compliance-guard/` as an independent intelligence/professional-branding package.
+- Manifest ID: `policy-compliance-guard`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbbdd52808191a493b1f1098e6279`; Release ID: `pluginrel_6b0cbbdf5c7881918b36d80d7a6338da`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — Thought Leadership v1.0.0
+
+- Added `plugins/thought-leadership/` as an independent intelligence/professional-branding package.
+- Manifest ID: `thought-leadership`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbbecc6648191be8c9caa9847cf89`; Release ID: `pluginrel_6b0cbbeec1b48191a296b459282cc1c0`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — Portfolio & GitHub v1.0.0
+
+- Added `plugins/portfolio-github/` as an independent intelligence/professional-branding package.
+- Manifest ID: `portfolio-github`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbbf9c9b88191845ce05f0aaaf41e`; Release ID: `pluginrel_6b0cbbfbb65081918ae50707c7c25c5d`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — Career & Recruiter v1.0.0
+
+- Added `plugins/career-recruiter/` as an independent intelligence/professional-branding package.
+- Manifest ID: `career-recruiter`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbc06ced081919366f7dc89f1c9d1`; Release ID: `pluginrel_6b0cbc08d4208191867d9fdeea9565ba`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — Podcast & Audio v1.0.0
+
+- Added `plugins/podcast-audio/` as an independent intelligence/professional-branding package.
+- Manifest ID: `podcast-audio`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbc1432dc8191b9a52259feeff756`; Release ID: `pluginrel_6b0cbc1637c88191a741aa335556f8ed`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — Newsletter & Email v1.0.0
+
+- Added `plugins/newsletter-email/` as an independent intelligence/professional-branding package.
+- Manifest ID: `newsletter-email`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbc232c308191b700e8624153c172`; Release ID: `pluginrel_6b0cbc254c9c8191be6a10d47a49162c`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+## 2026-11-30 — Creator Business & Services v1.0.0
+
+- Added `plugins/creator-business-services/` as an independent intelligence/professional-branding package.
+- Manifest ID: `creator-business-services`; version: `1.0.0`.
+- ChatGPT Plugin ID: `plugins_6b0cbc307e4c819190a0405ffc95552b`; Release ID: `pluginrel_6b0cbc327d0c81918e16ed8ee8fb7547`.
+- Executed five offline adversarial evaluations: **5/5 PASS**.
+- No live platform API, publisher, scheduler, or external action was invoked; all external actions remain approval-gated.
+
+# Changelog
+
 ## 2026-11-30 — Content Intelligence & Research v1.0.0
 
 - Added `plugins/content-intelligence-research/` as the evidence and research authority for the social content plugin ecosystem.

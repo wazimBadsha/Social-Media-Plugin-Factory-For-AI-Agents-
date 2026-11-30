@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "Analytics Lab provides bounded intelligence and draft workflows for Cross-platform analytics; it does not independently execute external actions.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "File Search"
+        ],
+        "category": "Writing",
+        "defaultPrompt": [
+          "Use Analytics Lab to create a policy-aware draft.",
+          "Review this content using Analytics Lab rules and evidence constraints."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Analytics Lab",
+        "longDescription": "Analytics Lab provides bounded intelligence and draft workflows for Cross-platform analytics; it does not independently execute external actions. Platforms: Cross-platform analytics. Intelligence/tool layer only; external actions require exact human approval and verified integrations.",
+        "platforms": [
+          "Cross-platform analytics"
+        ],
+        "shortDescription": "Analytics Lab workflows"
+      }
+    }
+  },
+  "name": "analytics-lab",
+  "version": "1.0.0"
+}
