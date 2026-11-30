@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "Thought Leadership provides bounded intelligence and draft workflows for LinkedIn, X, Medium; it does not independently execute external actions.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "File Search"
+        ],
+        "category": "Writing",
+        "defaultPrompt": [
+          "Use Thought Leadership to create a policy-aware draft.",
+          "Review this content using Thought Leadership rules and evidence constraints."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Thought Leadership",
+        "longDescription": "Thought Leadership provides bounded intelligence and draft workflows for LinkedIn, X, Medium; it does not independently execute external actions. Platforms: LinkedIn, X, Medium. Intelligence/tool layer only; external actions require exact human approval and verified integrations.",
+        "platforms": [
+          "LinkedIn",
+          "X",
+          "Medium"
+        ],
+        "shortDescription": "Thought Leadership workflows"
+      }
+    }
+  },
+  "name": "thought-leadership",
+  "version": "1.0.0"
+}
