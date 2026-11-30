@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "Newsletter & Email provides bounded intelligence and draft workflows for Email newsletter; it does not independently execute external actions.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "File Search"
+        ],
+        "category": "Writing",
+        "defaultPrompt": [
+          "Use Newsletter & Email to create a policy-aware draft.",
+          "Review this content using Newsletter & Email rules and evidence constraints."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Newsletter & Email",
+        "longDescription": "Newsletter & Email provides bounded intelligence and draft workflows for Email newsletter; it does not independently execute external actions. Platforms: Email newsletter. Intelligence/tool layer only; external actions require exact human approval and verified integrations.",
+        "platforms": [
+          "Email newsletter"
+        ],
+        "shortDescription": "Newsletter & Email workflows"
+      }
+    }
+  },
+  "name": "newsletter-email",
+  "version": "1.0.0"
+}
