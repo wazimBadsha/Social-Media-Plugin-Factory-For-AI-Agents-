@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "Podcast & Audio provides bounded intelligence and draft workflows for Podcast, Audio clips, Show notes; it does not independently execute external actions.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "File Search"
+        ],
+        "category": "Writing",
+        "defaultPrompt": [
+          "Use Podcast & Audio to create a policy-aware draft.",
+          "Review this content using Podcast & Audio rules and evidence constraints."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Podcast & Audio",
+        "longDescription": "Podcast & Audio provides bounded intelligence and draft workflows for Podcast, Audio clips, Show notes; it does not independently execute external actions. Platforms: Podcast, Audio clips, Show notes. Intelligence/tool layer only; external actions require exact human approval and verified integrations.",
+        "platforms": [
+          "Podcast",
+          "Audio clips",
+          "Show notes"
+        ],
+        "shortDescription": "Podcast & Audio workflows"
+      }
+    }
+  },
+  "name": "podcast-audio",
+  "version": "1.0.0"
+}
