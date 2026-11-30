@@ -1,0 +1,54 @@
+schema_version: 1.0.0
+id: content-memory-provenance
+name: Content Memory & Provenance
+version: 1.0.0
+category: intelligence
+description: Content Memory & Provenance provides bounded intelligence and draft workflows
+  for Cross-platform content ledger; it does not independently execute external actions.
+capabilities:
+- Content Ledger with SourceRecord and ContentItem links
+- Track publication destination, timestamp, evidence and approval
+- Duplicate detection
+- Content version history
+- Reuse eligibility checks
+limitations:
+- No live social API or persistent database is connected.
+- Cannot guarantee ledger completeness when content is published outside the system.
+- Cannot invent publication records, approvals, or evidence.
+- A missing ledger record does not prove content was never published.
+- No verified HumanWrite-X endpoint is configured; local fallback is disclosed.
+- No platform or external-action API permissions are assumed.
+dependencies:
+  humanwrite_x:
+    required: false
+    version_range: '>=1.0.0'
+    interface_version: 1.0.0
+  other: []
+permissions:
+  providers: []
+  data_access:
+  - user_supplied_content
+  - approved_experiences_from_brand_identity_voice_only
+  - source_records_from_content_intelligence_research_only
+  actions:
+  - draft
+  - research
+  - analysis
+  - preview
+  secrets_required: []
+approval_required:
+  all_external_actions: true
+  operations:
+  - publish
+  - comment
+  - reply
+  - dm
+  - schedule
+  - send
+  approval_binding:
+  - content_hash
+  - account_id
+  - destination
+  - action
+  - scheduled_at
+  - approved_by
