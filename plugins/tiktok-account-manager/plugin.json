@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "TikTok Account Manager provides bounded intelligence and draft workflows for TikTok; it does not independently execute external actions.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "File Search"
+        ],
+        "category": "Writing",
+        "defaultPrompt": [
+          "Use TikTok Account Manager to create a policy-aware draft.",
+          "Review this content using TikTok Account Manager rules and evidence constraints."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "TikTok Account Manager",
+        "longDescription": "TikTok Account Manager provides bounded intelligence and draft workflows for TikTok; it does not independently execute external actions. Platforms: TikTok. Intelligence/tool layer only; external actions require exact human approval and verified integrations.",
+        "platforms": [
+          "TikTok"
+        ],
+        "shortDescription": "TikTok Account Manager workflo"
+      }
+    }
+  },
+  "name": "tiktok-account-manager",
+  "version": "1.0.0"
+}
