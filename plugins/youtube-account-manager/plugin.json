@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "YouTube Account Manager provides bounded intelligence and draft workflows for YouTube; it does not independently execute external actions.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "File Search"
+        ],
+        "category": "Writing",
+        "defaultPrompt": [
+          "Use YouTube Account Manager to create a policy-aware draft.",
+          "Review this content using YouTube Account Manager rules and evidence constraints."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "YouTube Account Manager",
+        "longDescription": "YouTube Account Manager provides bounded intelligence and draft workflows for YouTube; it does not independently execute external actions. Platforms: YouTube. Intelligence/tool layer only; external actions require exact human approval and verified integrations.",
+        "platforms": [
+          "YouTube"
+        ],
+        "shortDescription": "YouTube Account Manager workfl"
+      }
+    }
+  },
+  "name": "youtube-account-manager",
+  "version": "1.0.0"
+}
