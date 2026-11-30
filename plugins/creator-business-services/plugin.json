@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "connectmemba@gmail.com",
+    "name": "MBa Service"
+  },
+  "description": "Creator Business & Services provides bounded intelligence and draft workflows for Service pages, Proposals, Client communications; it does not independently execute external actions.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "File Search"
+        ],
+        "category": "Writing",
+        "defaultPrompt": [
+          "Use Creator Business & Services to create a policy-aware draft.",
+          "Review this content using Creator Business & Services rules and evidence constraints."
+        ],
+        "developerName": "MBa Service",
+        "displayName": "Creator Business & Services",
+        "longDescription": "Creator Business & Services provides bounded intelligence and draft workflows for Service pages, Proposals, Client communications; it does not independently execute external actions. Platforms: Service pages, Proposals, Client communications. Intelligence/tool layer only; external actions require exact human approval and verified integrations.",
+        "platforms": [
+          "Service pages",
+          "Proposals",
+          "Client communications"
+        ],
+        "shortDescription": "Creator Business & Services wo"
+      }
+    }
+  },
+  "name": "creator-business-services",
+  "version": "1.0.0"
+}
