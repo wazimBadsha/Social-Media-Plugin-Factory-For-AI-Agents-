@@ -10,3 +10,5 @@
 8. Preview the exact result and classify its state. Do not schedule, publish, send, comment or reply.
 9. For any requested external action, hold and return an approval request bound to exact content, account, destination, action and time, pending a verified integration.
 10. If HumanWrite-X is disconnected, report `provider: local_fallback`, `providerVersion: none`.
+## Editorial preference and provenance review
+Before drafting, load the approved voice profile and saved editorial preferences. For this author, apply the preference for source-specific engineering details, design trade-offs, and plain technical prose; avoid generic contrast openings, product-brochure feature lists, launch clichés, and mandatory closing questions. Record the actual source IDs and approved experience references used. Do not store a style preference as a factual experience, nor infer publication status from a preview.
