@@ -68,3 +68,7 @@ Offline evaluations do not verify live platform APIs, OAuth scopes, account perm
 - `plugins/creator-business-services/`: **Creator Business & Services** (`creator-business-services`); Plugin ID `plugins_6b0cbc307e4c819190a0405ffc95552b`; Release ID `pluginrel_6b0cbc327d0c81918e16ed8ee8fb7547`; **5/5 PASS**.
 
 **Inventory gap:** 23 plugin packages are verified. `x-account-manager` is not present in the installed-plugin inventory or in a `plugins/x-account-manager/` folder on `main`; it is not part of this 14-plugin execution scope.
+
+## Editorial quality standard
+
+All content-capable packages use the Factory Editorial Originality Standard at `factory/instructions/editorial-originality.md`. The standard requires source-specific openings, concrete engineering tensions and decisions, evidence boundaries, and a separate originality review. It discourages generic contrast hooks, launch clichés, feature-list-only copy, forced CTAs, and interchangeable cross-platform templates. Editorial quality is assessed separately from factual integrity, compliance risk, and external-action approval.

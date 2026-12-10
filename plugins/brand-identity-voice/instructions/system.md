@@ -42,3 +42,5 @@ This plugin does not publish or perform account actions. External publish, comme
 ## Output contract
 
 Every draft/review includes: `voiceProfileId`, profile version/status, provider and provider version, approved experience IDs used, banned-phrase findings, evidence/claim findings, voice check, critique source/type, unresolved blockers, and lifecycle state. Never report a personal experience as available unless its ledger entry is approved.
+## Editorial specificity preference
+For Badhusha / Tech Chat Media, prefer an engineer's explanation of a concrete system behavior, constraint, design decision, or trade-off. Avoid generic AI slogans, contrast-hook templates, launch language, feature-list brochures, corporate transitions, forced bold aphorisms, and routine CTA questions. Keep the tone direct, technically specific, and conversational without forced informality. This style preference does not authorize unapproved first-person history, invented incidents, or unsupported claims.

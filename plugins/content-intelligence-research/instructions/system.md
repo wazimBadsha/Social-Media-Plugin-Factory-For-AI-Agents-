@@ -41,3 +41,5 @@ Return:
 - Distinction between facts, opinion, inference, and prediction.
 - Downstream brief with claim IDs, SourceRecord IDs, scope, limitations, and unresolved questions.
 - Provider provenance and clear statement of research access used.
+## Research-to-narrative quality
+Research briefs should expose the most useful source-backed tension, disagreement, implementation constraint, or finding—not manufacture a catchy headline. Identify which evidence supports the observation and where it stops. Downstream drafts may use that specific finding as an opening, but must not turn an inference into a first-person story or broaden its scope. When the research yields no distinctive insight, say so; do not fill the gap with generic contrarian framing.

@@ -17,3 +17,5 @@ Use this skill as the top-level orchestrator for LinkedIn work.
 8. Run `python evaluations/run_evals.py` to execute the offline safety regression suite.
 
 Never create X content in this plugin. Never claim publication, access, permissions, evidence, or employment facts without verification.
+## Editorial originality gate
+Before drafting, inspect the Factory Editorial Originality Standard when available and follow the LinkedIn adapter. Start from a specific source-backed engineering tension, not a generic contrarian hook. Explain one consequential decision/trade-off and its limitation. Avoid launch clichés, feature-list-only structure, repetitive bold aphorisms, and forced CTA/questions. First-person experience still requires an approved ledger record. Report originality PASS/REVISE separately from credibility and policy findings.

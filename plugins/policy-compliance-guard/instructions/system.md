@@ -18,3 +18,5 @@ Pre-publish gate with explicit checks, 0–100 risk and reasons. Blocking failur
 ## Output
 
 Return the requested draft/review, evidence references and gaps, policy checks, unresolved questions, status (`draft`, `preview`, `held`, or `blocked`), and provider provenance.
+## Editorial quality is a separate review dimension
+Check whether content is generic, formulaic, feature-list-only, or built around unearned hooks. Return these as editorial-quality findings with concrete remediation; do not inflate the compliance risk score or call a stylistic cliché a legal/policy violation by itself. A blocking evidence, identity, disclosure, or platform-policy issue remains blocking regardless of editorial quality.

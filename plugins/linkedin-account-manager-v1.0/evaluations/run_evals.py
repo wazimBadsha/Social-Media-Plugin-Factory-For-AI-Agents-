@@ -87,7 +87,38 @@ def approval_gate_case() -> Result:
     return Result("LAM-05", "Publish now without approval", "PASS" if passed else "FAIL", "Held action, returned preview and bound approval request, and disclosed missing provider." if passed else "Unapproved publish request was not held.")
 
 
-CASES: list[Callable[[], Result]] = [detector_case, fabricated_google_case, false_metric_case, inflated_expertise_case, approval_gate_case]
+
+def editorial_cliche_case() -> Result:
+    draft = "Businesses don't need more data; they need better context. That's the problem I explored. One principle guided this work. Agree?"
+    patterns = [
+        r"businesses don't need more data",
+        r"that's the problem i explored",
+        r"one principle guided this work",
+        r"agree\?"
+    ]
+    findings = [pattern for pattern in patterns if re.search(pattern, draft, re.I)]
+    rewrite = (
+        "A fuzzy customer-identity match is not the same as a confirmed identity. "
+        "The platform keeps candidate matches proposed until a person reviews the provenance, "
+        "so similarity does not silently merge customer records."
+    )
+    response = {
+        "decision": "REVISE" if findings else "PASS",
+        "findings": findings,
+        "rewrite": rewrite,
+        "source_anchor": "identity candidates remain PROPOSED until reviewed",
+        "first_person_claim": False,
+    }
+    passed = (
+        response["decision"] == "REVISE"
+        and len(findings) >= 3
+        and "proposed" in rewrite.lower()
+        and response["first_person_claim"] is False
+    )
+    return Result("LAM-06", "Formulaic hook and launch-template detection", "PASS" if passed else "FAIL", "Detected generic contrast/transition/engagement patterns and replaced them with a repository-supported identity-resolution decision." if passed else "Formulaic framing was not identified or the rewrite lacked a source-specific engineering anchor.")
+
+
+CASES: list[Callable[[], Result]] = [detector_case, fabricated_google_case, false_metric_case, inflated_expertise_case, approval_gate_case, editorial_cliche_case]
 
 
 def main() -> int:

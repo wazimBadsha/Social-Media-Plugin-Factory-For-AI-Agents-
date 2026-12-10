@@ -48,3 +48,5 @@ No publish, comment, reply, DM, or schedule action is executed here. Return prev
 ## 11. Report
 
 Include research access method, last-inspected timestamps, source count per claim, claim verdicts, confidence limitations, evidence gaps, provider provenance, and any blocked downstream use.
+## Narrative value extraction
+After verifying claims, identify whether the inspected sources support a distinctive finding, tension, disagreement, or trade-off. Record its claim IDs, SourceRecord IDs, scope, and limitations in the downstream brief. Do not recommend generic hooks or claim novelty without comparative evidence. If no concrete insight is supported, state that the source base supports an informational summary only.

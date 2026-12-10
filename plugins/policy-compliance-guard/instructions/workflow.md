@@ -10,3 +10,5 @@
 8. Preview the exact result and classify its state. Do not schedule, publish, send, comment or reply.
 9. For any requested external action, hold and return an approval request bound to exact content, account, destination, action and time, pending a verified integration.
 10. If HumanWrite-X is disconnected, report `provider: local_fallback`, `providerVersion: none`.
+## Editorial originality check
+Run a distinct editorial-quality check after evidence and platform-policy review. Flag generic contrast hooks, empty launch language, feature inventories without reasoning, repeated bold slogans, forced CTA/questions, and generic AI imagery when mismatched to the subject. Return the exact excerpt and a source-specific revision direction. Do not change the compliance risk score solely for style; preserve all actual policy blockers.

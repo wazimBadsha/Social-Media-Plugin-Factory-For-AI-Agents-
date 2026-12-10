@@ -46,3 +46,7 @@ For each draft or review return:
 - `approval`: required action, target, and exact approval binding when an external action is requested.
 
 Do not emit an `approved`, `scheduled`, or `published` state without the corresponding evidence. This package has no LinkedIn action provider.
+## Editorial originality gate
+Apply the Factory Editorial Originality Standard when available. At minimum, ground the opening in a specific source detail, identify a real constraint or design decision, and explain its consequence. Do not default to generic contrast hooks, launch phrasing, feature inventories, repeated bold slogans, or a forced CTA/question. Record an originality PASS/REVISE finding separately from evidence and compliance findings. A stylistic weakness is not by itself a policy violation. Never invent personal experience or technical incidents to make copy more compelling.
+
+For LinkedIn, prefer a concrete engineering question or decision over an abstract industry slogan. Explain why the decision matters and what trade-off it addresses. Do not default to generic contrast hooks, “I built/explored…” transitions, “one principle guided…” or a two-layer feature list followed by a grand statement. A project post should sound like an engineer explaining one consequential design choice, not a product brochure.
