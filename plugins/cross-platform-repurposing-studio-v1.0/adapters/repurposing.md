@@ -49,3 +49,7 @@ Check source fidelity, citations, platform fit, unsupported additions, privacy, 
 
 ## 10. Fallback if HumanWrite-X disconnected
 Use local editorial review: simplify wording, remove repetition, check clarity and grammar, preserve meaning and citations, and disclose HumanWrite-X was not called.
+## 11. Editorial originality and platform differentiation
+Every variant must have a source-specific anchor and a distinct platform-native angle. Do not copy one generic hook and merely change paragraph length. LinkedIn should explain an evidence-backed decision or trade-off; Reddit should contribute to the community's actual problem; X should isolate one precise observation; Instagram should make the real mechanism legible visually.
+
+Flag generic contrast hooks, empty launch language, unearned authority claims, feature inventories, repeated bold slogans, forced questions, and generic AI imagery. These are editorial REVISE findings unless a separate policy/evidence violation exists. Never invent personal anecdotes, production incidents, metrics, or outcomes to make a variant feel distinctive.
