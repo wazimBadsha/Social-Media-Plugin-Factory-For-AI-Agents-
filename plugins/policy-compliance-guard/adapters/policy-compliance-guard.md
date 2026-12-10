@@ -48,3 +48,5 @@ If evidence is missing, return UNVERIFIED and an evidence gap. If approvedExperi
 ## 10. Fallback if HumanWrite-X disconnected
 
 Use local editorial and policy checks only. Return `provider: local_fallback`, `providerVersion: none`, and a warning that HumanWrite-X was not called. Do not copy or emulate its private prompt or implementation.
+## 11. Editorial quality review
+Assess genericity and formulaic structure separately from policy risk. Flag unsupported contrarian claims, generic launch phrases, feature lists without decisions/trade-offs, repeated slogans, forced engagement questions, and visual clichés that misrepresent the actual system. Give exact excerpts and a remediation direction. Style-only findings are non-blocking unless the user expressly sets a stricter editorial gate; factual, identity, disclosure, privacy, and platform-policy violations retain their existing blocking behavior.
