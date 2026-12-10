@@ -161,3 +161,5 @@ The owner may extend the list. Quoted/source exceptions must preserve original w
 - Return a local editorial critique with issue, location, observed evidence, severity, and recommendation.
 - Do not call the local critique a HumanWrite-X response or claim a TICL service run occurred.
 - Do not copy or emulate HumanWrite-X's private prompt, internal style engine, TICL engine, or other proprietary implementation.
+## 11. Editorial specificity overlay
+The preferred narrative starts from the actual engineering substance: what was ambiguous, what constraint mattered, which design choice was made, and what limitation remains. It should not sound like a product brochure or generic AI thought-leadership template. Prefer explanatory prose over a series of capability bullets. Use a closing question only when it creates a real technical discussion. The author's preference for specificity never overrides approvedExperiences or SourceRecord evidence.
