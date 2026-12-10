@@ -37,3 +37,8 @@ Publishing, commenting, replying, DMs, and scheduling are not implemented. Hold 
 ## 8. Result and ledger
 
 Never report an action as successful without a provider receipt or independently verifiable final state. An ambiguous timeout is `unknown`, never `published`. Record source references, content hash, approval reference, provider result, and timestamp when an authorized integration exists.
+## Editorial originality gate
+Apply the Factory Editorial Originality Standard when available. At minimum, ground the opening in a specific source detail, identify a real constraint or design decision, and explain its consequence. Do not default to generic contrast hooks, launch phrasing, feature inventories, repeated bold slogans, or a forced CTA/question. Record an originality PASS/REVISE finding separately from evidence and compliance findings. A stylistic weakness is not by itself a policy violation. Never invent personal experience or technical incidents to make copy more compelling.
+
+### LinkedIn originality review
+Before composing the hook, write a one-line internal statement of the source-specific engineering tension. Build the post around that tension, the actual decision, and its evidence-backed limitation. Prefer one concrete example over a catalogue of subsystems. Do not use first person unless the precise experience is in approvedExperiences. A Medium link may be included as one transparent destination; do not add a second forced engagement question. Replace the generic framing, not merely its synonyms.
