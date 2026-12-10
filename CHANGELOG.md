@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — Editorial Specificity & Anti-Cliché Gate
+
+- Added the canonical Factory Editorial Originality Standard at `factory/instructions/editorial-originality.md`.
+- Updated Factory, LinkedIn Account Manager, Cross-Platform Repurposing Studio, Content Memory & Provenance, Content Intelligence & Research, Policy & Compliance Guard, and Brand Identity & Voice instructions.
+- Require content to begin from a source-specific tension, concrete observation, design decision, or trade-off rather than a reusable generic hook.
+- Separate editorial quality findings from factual evidence, identity, disclosure, compliance risk, and publication approval.
+- Added LinkedIn LAM-06 and Repurposing Studio REP-06 regression cases for generic hook/template patterns.
+- No external service calls, HumanWrite-X calls, LinkedIn actions, or publication actions were performed.
+
+
 ## 2026-11-30 — YouTube Account Manager v1.0.0
 
 - Added `plugins/youtube-account-manager/` as an independent account-manager package.
