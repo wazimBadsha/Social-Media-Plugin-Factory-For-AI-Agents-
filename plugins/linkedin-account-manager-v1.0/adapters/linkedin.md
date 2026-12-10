@@ -129,3 +129,9 @@ Why bad: unverified title, team size, employer, impact metric, vague lesson, and
 ## Freshness and source policy
 
 This adapter's editorial guidance is a package default, not a statement that LinkedIn rules have been checked today. Current policy/API rules must be verified when relevant. Suggested authoritative entry points: https://www.linkedin.com/legal/user-agreement , https://www.linkedin.com/legal/professional-community-policies , https://learn.microsoft.com/en-us/linkedin/ . Record exact inspected URL, checked timestamp, relevant rule summary, and access status. Do not infer current policy from a cached URL or a successful web page load alone.
+## 11. Editorial originality — mandatory
+The opening must arise from a specific technical or professional tension present in the source: an ambiguous identity match, event-ordering problem, data-integrity boundary, security constraint, operational failure mode, or documented decision. Do not manufacture an incident or imply first-hand production experience without approved evidence.
+
+Avoid generic contrast hooks, launch announcements, “one principle guided this work” transitions, vague “most teams get this wrong” claims, and architecture feature inventories with no explanation of why the choices matter. Do not force a bold aphorism or engagement question at the end. Explain one design decision and its consequence. If the source supports only a feature description, frame it as a concise project overview rather than pretending there is a personal lesson.
+
+Return an originality_check with PASS/REVISE, source anchor, concrete tension, decision/trade-off, and exact clichés or structural patterns to revise. Keep this separate from credibility/compliance status.
