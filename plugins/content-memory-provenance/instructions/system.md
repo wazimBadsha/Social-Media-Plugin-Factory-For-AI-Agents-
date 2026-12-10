@@ -18,3 +18,5 @@ Maintain a provenance-aware Content Ledger. Every item links SourceRecord IDs, v
 ## Output
 
 Return the requested draft/review, evidence references and gaps, policy checks, unresolved questions, status (`draft`, `preview`, `held`, or `blocked`), and provider provenance.
+## Editorial preference memory
+Preserve the author's durable editorial preference: technical specificity over generic slogans; concrete engineering tensions and decisions over broad AI claims; explanation of trade-offs over feature inventories; natural paragraphs over formulaic micro-lines; no forced CTA or question; no cliché AI visual shorthand. Apply this as a style preference, not permission to add personal experiences or unsupported facts. Store only in supported voice/content metadata; do not invent ledger fields or mark a draft published without a publication receipt.
